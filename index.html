@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여행 일본어 5분 · 발맞춤</title>
+<meta name="description" content="여행 일정에 맞춰 꼭 필요한 일본어 표현만 하루 5분씩 익히는 앱">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1b1412,#f6efe9);--soft:light-dark(#6d5f59,#b9aaa2);--red:light-dark(#d23a2c,#ff6a55);--paper:light-dark(#fbf3ec,#241a17);--line:light-dark(#eadbd0,#3a2c27)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.jp{font-family:"Noto Sans JP","Noto Sans KR",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 16px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--red);color:#fff;padding:20px 0 0}
+header h1{font-size:32px;line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0;opacity:.9;font-size:15px}
+.dday{display:flex;gap:16px;align-items:baseline;margin:16px 0 0;flex-wrap:wrap}
+.dday b{font-size:48px;line-height:1;font-weight:800}
+nav{display:flex;margin-top:16px}
+nav button{flex:1;border:0;border-radius:12px 12px 0 0;background:transparent;color:#fff;font-weight:600}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.sample{font-size:13px;color:var(--soft);margin:12px 0 0}
+section{padding:20px 0 40px}
+section[hidden]{display:none}
+h2{font-size:22px;margin:0 0 4px}
+.sub{color:var(--soft);margin:0 0 16px;font-size:15px}
+.bar{height:10px;border-radius:5px;background:var(--paper);overflow:hidden;margin:8px 0 20px}
+.bar i{display:block;height:100%;background:var(--red);width:0}
+.card{background:var(--paper);border-radius:20px;padding:24px 20px;margin-bottom:16px;border:1px solid var(--line)}
+.ko{font-size:22px;font-weight:600}
+.ja{font-size:28px;font-weight:700;margin:12px 0 2px;line-height:1.3}
+.pr{color:var(--red);font-weight:600}
+.more{margin-top:12px;font-size:15px;color:var(--soft)}
+.more b{color:var(--ink);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.row button{flex:1 1 120px}
+.done{opacity:.55}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-bottom:8px}
+.field{display:grid;gap:4px;margin-bottom:16px}
+.field label{font-weight:600;font-size:15px}
+.field input,.field select{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px}
+.day{margin:20px 0 8px;font-weight:800;font-size:18px}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item .n{flex:1}
+.item .t{font-size:13px;color:var(--soft)}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.on{background:var(--red);color:#fff}
+.off{background:var(--paper);color:var(--soft)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:16px}
+.add input{grid-column:1/-1}
+.add input,.add select{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px}
+.x{min-height:36px;padding:0 10px;font-size:13px}
+.pick{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.pick button{flex:none}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lc{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px;min-height:0}
+.lc .ja{font-size:22px;margin:4px 0 0}
+.lc .ko{font-size:15px;font-weight:400;color:var(--soft)}
+.big{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center;z-index:9}
+.big[hidden]{display:none}
+.big .ja{font-size:clamp(36px,10vw,64px);margin:0 0 16px}
+.big .ko{color:var(--soft);font-weight:400}
+.big .row{width:100%;max-width:420px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>여행 일본어 5분</h1>
+    <p>발맞춤 일정에 맞춰 꼭 필요한 표현만 익혀요</p>
+    <div class="dday"><b id="ddayNum">D-14</b><span id="ddayTxt"></span></div>
+    <nav role="tablist">
+      <button role="tab" data-v="plan" aria-selected="false">내 일정</button>
+      <button role="tab" data-v="today" aria-selected="true">오늘의 5분</button>
+      <button role="tab" data-v="local" aria-selected="false">현지 모드</button>
+    </nav>
+  </div>
+</header>
+
+<section id="v-today" class="wrap">
+  <h2 id="todayTitle">오늘의 표현</h2>
+  <p class="sub" id="todaySub"></p>
+  <div class="bar"><i id="prog"></i></div>
+  <div id="cards"></div>
+  <div class="row"><button id="nextDay">하루 넘기기 (시연용)</button><button id="resetAll">처음부터 다시</button></div>
+</section>
+
+<section id="v-plan" class="wrap" hidden>
+  <h2>오사카 2박 3일</h2>
+  <p class="sub">일정의 장소 종류(식당·카페·숙소·교통·쇼핑·관광)를 읽고 필요한 표현만 골라요.</p>
+  <div class="field"><label for="depart">출국일</label><input type="date" id="depart"></div>
+  <div id="items"></div>
+  <p class="day">일정 추가</p>
+  <div class="add">
+    <input id="newName" placeholder="장소 이름 (예: 이치란 라멘)">
+    <select id="newType"></select>
+    <select id="newDay"><option value="1">1일차</option><option value="2">2일차</option><option value="3">3일차</option></select>
+    <button class="main" id="addBtn" style="grid-column:1/-1">일정에 넣기</button>
+  </div>
+  <p class="sample">처음 보이는 일정은 예시예요.</p>
+</section>
+
+<section id="v-local" class="wrap" hidden>
+  <h2>현지 모드</h2>
+  <p class="sub">지금 있는 곳을 고르면 바로 쓸 표현이 나와요. 문장을 누르면 크게 띄워 점원에게 보여 줄 수 있어요.</p>
+  <div class="pick" id="pick"></div>
+  <div id="local"></div>
+</section>
+<div id="toast" hidden role="status" style="position:fixed;left:16px;right:16px;bottom:20px;max-width:480px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;z-index:10;text-align:center"></div>
+<div class="big" id="big" hidden role="dialog" aria-modal="true">
+  <p class="ja jp" id="bigJa"></p><p class="ko" id="bigKo"></p>
+  <div class="row"><button class="main" id="bigSay">듣기</button><button id="bigClose">닫기</button></div>
+</div>
+
+<script>
+{
+const P=[
+{id:'f1',s:'food',ko:'저기요 (점원 부를 때)',ja:'すみません',pr:'스미마센',tip:'손을 살짝 들고 말하면 돼요.'},
+{id:'f2',s:'food',ko:'두 명이에요',ja:'二人です',pr:'후타리 데스',re:'何名様ですか (난메이사마 데스카) · 몇 분이세요?'},
+{id:'f3',s:'food',ko:'예약 안 했어요',ja:'予約していません',pr:'요야쿠 시테 이마셍',re:'ご予約はありますか (고요야쿠와 아리마스카) · 예약하셨어요?'},
+{id:'f4',s:'food',ko:'메뉴 주세요',ja:'メニューをください',pr:'메뉴- 오 쿠다사이'},
+{id:'f5',s:'food',ko:'한국어 메뉴 있나요?',ja:'韓国語のメニューはありますか',pr:'캉코쿠고노 메뉴-와 아리마스카'},
+{id:'f6',s:'food',ko:'추천 메뉴가 뭐예요?',ja:'おすすめは何ですか',pr:'오스스메와 난데스카'},
+{id:'f7',s:'food',ko:'이거 주세요',ja:'これをください',pr:'코레오 쿠다사이',tip:'메뉴판을 손가락으로 가리키며 말하면 충분해요.'},
+{id:'f8',s:'food',ko:'이거 두 개 주세요',ja:'これを二つください',pr:'코레오 후타츠 쿠다사이'},
+{id:'f9',s:'food',ko:'물 주세요',ja:'水をください',pr:'미즈오 쿠다사이'},
+{id:'f10',s:'food',ko:'새우 들어가요?',ja:'えびは入っていますか',pr:'에비와 하잇테 이마스카',tip:'えび(에비) 자리에 다른 재료 이름을 넣어 쓸 수 있어요.'},
+{id:'f11',s:'food',ko:'맵지 않게 해 주세요',ja:'辛くしないでください',pr:'카라쿠 시나이데 쿠다사이'},
+{id:'f12',s:'food',ko:'맛있어요',ja:'おいしいです',pr:'오이시- 데스'},
+{id:'c1',s:'cafe',ko:'아이스커피 주세요',ja:'アイスコーヒーをください',pr:'아이스 코-히- 오 쿠다사이'},
+{id:'c2',s:'cafe',ko:'S 사이즈로 부탁해요',ja:'Sサイズでお願いします',pr:'에스 사이즈데 오네가이시마스'},
+{id:'c3',s:'cafe',ko:'여기서 먹을게요',ja:'ここで食べます',pr:'코코데 타베마스',re:'店内でお召し上がりですか (텐나이데 오메시아가리 데스카) · 매장에서 드세요?'},
+{id:'c4',s:'cafe',ko:'포장 돼요?',ja:'持ち帰りできますか',pr:'모치카에리 데키마스카'},
+{id:'f13',s:'food',ko:'계산 부탁해요',ja:'お会計お願いします',pr:'오카이케- 오네가이시마스',tip:'자리에서 계산하는 가게도 있고, 계산대에서 하는 가게도 있어요.'},
+{id:'f14',s:'food',ko:'카드 되나요?',ja:'カードで払えますか',pr:'카-도데 하라에마스카'},
+{id:'f15',s:'food',ko:'따로 계산해 주세요',ja:'別々でお願いします',pr:'베츠베츠데 오네가이시마스'},
+{id:'f16',s:'food',ko:'잘 먹었습니다',ja:'ごちそうさまでした',pr:'고치소-사마 데시타',tip:'가게를 나설 때 말하면 좋아해요.'},
+{id:'m1',s:'move',ko:'난바역은 어떻게 가요?',ja:'なんば駅はどうやって行きますか',pr:'난바에키와 도-얏테 이키마스카',tip:'なんば(난바) 자리에 가고 싶은 역 이름을 넣어요.'},
+{id:'m2',s:'move',ko:'이 전철 난바에 가요?',ja:'この電車はなんばに行きますか',pr:'코노 덴샤와 난바니 이키마스카'},
+{id:'m3',s:'move',ko:'표는 어디서 사요?',ja:'切符はどこで買えますか',pr:'킵푸와 도코데 카에마스카'},
+{id:'m4',s:'move',ko:'몇 번 출구예요?',ja:'何番出口ですか',pr:'난반 데구치 데스카'},
+{id:'m5',s:'move',ko:'여기로 가 주세요 (택시)',ja:'ここまでお願いします',pr:'코코마데 오네가이시마스',tip:'지도 앱 화면을 기사님께 보여 주며 말해요.'},
+{id:'m6',s:'move',ko:'화장실 어디예요?',ja:'トイレはどこですか',pr:'토이레와 도코 데스카'},
+{id:'m7',s:'move',ko:'얼마나 걸려요?',ja:'どのくらいかかりますか',pr:'도노쿠라이 카카리마스카'},
+{id:'m8',s:'move',ko:'길을 잃었어요',ja:'道に迷いました',pr:'미치니 마요이마시타'},
+{id:'s1',s:'stay',ko:'체크인 부탁해요',ja:'チェックインお願いします',pr:'첵쿠인 오네가이시마스'},
+{id:'s2',s:'stay',ko:'예약했어요',ja:'予約しています',pr:'요야쿠 시테 이마스',tip:'이름을 먼저 말하고 이어서 말해요. 예: キムです (키무 데스).',re:'お名前をお願いします (오나마에오 오네가이시마스) · 성함 알려 주세요'},
+{id:'s3',s:'stay',ko:'짐 좀 맡아 주실 수 있나요?',ja:'荷物を預かってもらえますか',pr:'니모츠오 아즈캇테 모라에마스카',tip:'체크인 전이나 체크아웃 뒤에 많이 써요.'},
+{id:'s4',s:'stay',ko:'와이파이 비밀번호가 뭐예요?',ja:'Wi-Fiのパスワードは何ですか',pr:'와이파이노 파스와-도와 난데스카'},
+{id:'s5',s:'stay',ko:'체크아웃은 몇 시예요?',ja:'チェックアウトは何時ですか',pr:'첵쿠아우토와 난지 데스카'},
+{id:'s6',s:'stay',ko:'아침 식사는 어디서 해요?',ja:'朝ごはんはどこですか',pr:'아사고항와 도코 데스카'},
+{id:'s7',s:'stay',ko:'수건 한 장 더 주세요',ja:'タオルをもう一枚ください',pr:'타오루오 모- 이치마이 쿠다사이'},
+{id:'s8',s:'stay',ko:'체크아웃할게요',ja:'チェックアウトお願いします',pr:'첵쿠아우토 오네가이시마스'},
+{id:'v1',s:'see',ko:'표 두 장 주세요',ja:'チケットを二枚ください',pr:'치켓토오 니마이 쿠다사이'},
+{id:'v2',s:'see',ko:'입구가 어디예요?',ja:'入口はどこですか',pr:'이리구치와 도코 데스카'},
+{id:'v3',s:'see',ko:'몇 시까지 해요?',ja:'何時までですか',pr:'난지마데 데스카'},
+{id:'v4',s:'see',ko:'여기서 사진 찍어도 돼요?',ja:'ここで写真を撮ってもいいですか',pr:'코코데 샤신오 톳테모 이- 데스카'},
+{id:'v5',s:'see',ko:'사진 좀 찍어 주실 수 있나요?',ja:'写真を撮ってもらえますか',pr:'샤신오 톳테 모라에마스카',tip:'휴대폰을 건네며 말하면 돼요.'},
+{id:'v6',s:'see',ko:'한국어 안내서 있어요?',ja:'韓国語のパンフレットはありますか',pr:'캉코쿠고노 판후렛토와 아리마스카'},
+{id:'v7',s:'see',ko:'코인로커 있어요?',ja:'コインロッカーはありますか',pr:'코인 록카-와 아리마스카'},
+{id:'p1',s:'shop',ko:'이거 얼마예요?',ja:'これはいくらですか',pr:'코레와 이쿠라 데스카'},
+{id:'p2',s:'shop',ko:'그냥 구경하는 거예요',ja:'見ているだけです',pr:'미테이루 다케 데스',re:'何かお探しですか (나니카 오사가시 데스카) · 뭐 찾으세요?'},
+{id:'p3',s:'shop',ko:'다른 색 있어요?',ja:'ほかの色はありますか',pr:'호카노 이로와 아리마스카'},
+{id:'p4',s:'shop',ko:'입어 봐도 돼요?',ja:'試着してもいいですか',pr:'시챠쿠 시테모 이- 데스카'},
+{id:'p5',s:'shop',ko:'이걸로 할게요',ja:'これにします',pr:'코레니 시마스'},
+{id:'p6',s:'shop',ko:'면세 되나요?',ja:'免税できますか',pr:'멘제- 데키마스카',tip:'면세를 받으려면 여권을 꼭 챙겨 가요.'},
+{id:'p7',s:'shop',ko:'봉투는 필요 없어요',ja:'袋はいりません',pr:'후쿠로와 이리마셍',re:'袋はご利用ですか (후쿠로와 고리요- 데스카) · 봉투 필요하세요?'}
+];
+const EXTRA={cafe:['f1','f13','f14'],stay:['f1'],move:['f1'],shop:['f1','f14'],see:['f1','m6']};
+const T={food:'식당',cafe:'카페',stay:'숙소',move:'교통',shop:'쇼핑',see:'관광'};
+const READY=['food','cafe','stay','move','shop','see'];
+const SAMPLE=[
+{d:1,n:'간사이 공항 도착',t:'move'},{d:1,n:'난바 호텔 체크인',t:'stay'},{d:1,n:'도톤보리 오코노미야키',t:'food'},
+{d:2,n:'오사카성',t:'see'},{d:2,n:'우메다 카페',t:'cafe'},{d:2,n:'신사이바시 쇼핑',t:'shop'},
+{d:3,n:'구로몬 시장 먹거리',t:'food'},{d:3,n:'간사이 공항 출발',t:'move'}];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const KEY='bm-jp-v1';
+const fresh=()=>{const t=new Date();const dep=new Date(t);dep.setDate(t.getDate()+14);return {view:'today',items:SAMPLE.map(x=>({...x})),depart:ymd(dep),start:ymd(t),shift:0,learned:{},place:0}};
+let S;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.items){S=v;return}}catch(e){}S=fresh()};
+
+const today=()=>{const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()+S.shift);return t};
+const daysTo=()=>Math.round((parse(S.depart)-today())/864e5);
+const chosen=()=>{const kinds=new Set(S.items.map(i=>i.t));return P.filter(p=>kinds.has(p.s))};
+const plan=()=>{const list=chosen(),total=Math.max(1,Math.round((parse(S.depart)-parse(S.start))/864e5));const per=Math.min(5,Math.max(3,Math.ceil(list.length/total)));const idx=Math.max(0,Math.round((today()-parse(S.start))/864e5));return {list,per,idx}};
+
+const note=m=>{const n=$('toast');n.textContent=m;n.hidden=false;clearTimeout(note.t);note.t=setTimeout(()=>n.hidden=true,4000)};
+const say=t=>{try{const vs=speechSynthesis.getVoices();const v=vs.find(x=>/^ja/i.test(x.lang));if(!v&&vs.length){note('이 기기에 일본어 음성이 없어 소리를 낼 수 없어요.');return}const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(v)u.voice=v;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){note('이 브라우저에서는 소리를 낼 수 없어요.')}};
+try{speechSynthesis.getVoices()}catch(e){}
+
+function card(p){const l=S.learned[p.id];return `<div class="card${l?' done':''}">
+<span class="tag">${T[p.s]}</span>
+<div class="ko">${esc(p.ko)}</div>
+<div class="ja jp">${esc(p.ja)}</div>
+<div class="pr">${esc(p.pr)}</div>
+${p.re?`<div class="more"><b>이렇게 물어볼 수 있어요</b><br><span class="jp">${esc(p.re)}</span></div>`:''}
+${p.tip?`<div class="more"><b>팁</b> ${esc(p.tip)}</div>`:''}
+<div class="row"><button data-say="${p.id}">듣기</button><button class="${l?'':'main'}" data-learn="${p.id}">${l?'다시 볼래요':'외웠어요'}</button></div></div>`}
+
+function head(){const n=daysTo();$('ddayNum').textContent=n>0?`D-${n}`:n===0?'D-DAY':'여행 중';const {list}=plan();$('ddayTxt').textContent=`일정에서 고른 표현 ${list.length}개`}
+
+function drawToday(){const {list,per,idx}=plan();const learned=list.filter(p=>S.learned[p.id]).length;
+$('prog').style.width=list.length?`${learned/list.length*100}%`:'0';
+let day=list.slice(idx*per,idx*per+per);
+if(!list.length){$('todayTitle').textContent='고른 표현이 없어요';$('todaySub').textContent='내 일정에 장소를 넣으면 표현이 생겨요.';$('cards').innerHTML='';return}
+if(day.length){$('todayTitle').textContent=`${idx+1}일째 · 오늘의 표현 ${day.length}개`;$('todaySub').textContent=`전체 ${list.length}개 중 ${learned}개 외웠어요. 하루 ${per}개씩이면 5분이면 돼요.`}
+else{day=list.filter(p=>!S.learned[p.id]).slice(0,5);if(!day.length)day=list.slice(-5);$('todayTitle').textContent='복습하는 날';$('todaySub').textContent=`새 표현은 다 나왔어요. 출국 전까지 헷갈리는 표현을 다시 봐요. (${learned}/${list.length})`}
+$('cards').innerHTML=day.map(card).join('')}
+
+function drawPlan(){$('depart').value=S.depart;
+let h='';[1,2,3].forEach(d=>{const its=S.items.map((x,i)=>({...x,i})).filter(x=>x.d===d);if(!its.length)return;h+=`<p class="day">${d}일차</p>`+its.map(x=>{const ok=READY.includes(x.t);const c=ok?P.filter(p=>p.s===x.t).length:0;return `<div class="item"><div class="n">${esc(x.n)}<div class="t">${T[x.t]}</div></div><span class="chip ${ok?'on':'off'}">${ok?`표현 ${c}개`:'다음 버전'}</span><button class="x" data-del="${x.i}" aria-label="${esc(x.n)} 빼기">빼기</button></div>`}).join('')});
+$('items').innerHTML=h}
+
+function drawLocal(){const its=S.items.filter(x=>READY.includes(x.t));if(S.place>=its.length)S.place=0;
+$('pick').innerHTML=its.map((x,i)=>`<button aria-pressed="${i===S.place}" data-place="${i}">${esc(x.n)}</button>`).join('')||'<p class="sub">일정이 없어요. 내 일정에서 장소를 넣어 주세요.</p>';
+const cur=its[S.place];if(!cur){$('local').innerHTML='';return}
+const ps=P.filter(p=>p.s===cur.t||(EXTRA[cur.t]||[]).includes(p.id));
+$('local').innerHTML=ps.map(p=>`<button class="lc" data-big="${p.id}"><div class="ko">${esc(p.ko)}</div><div class="ja jp">${esc(p.ja)}</div><div class="pr">${esc(p.pr)}</div></button>`).join('')}
+
+function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['today','plan','local'].forEach(k=>$('v-'+k).hidden=k!==v);render()}
+function render(){head();if(S.view==='today')drawToday();if(S.view==='plan')drawPlan();if(S.view==='local')drawLocal();save()}
+
+$('newType').innerHTML=Object.entries(T).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.say)say(P.find(p=>p.id===d.say).ja);
+if(d.learn){S.learned[d.learn]=!S.learned[d.learn];render()}
+if(d.del!==undefined){S.items.splice(+d.del,1);render()}
+if(d.place!==undefined){S.place=+d.place;render()}
+if(d.big){const p=P.find(x=>x.id===d.big);$('bigJa').textContent=p.ja;$('bigKo').textContent=`${p.ko} · ${p.pr}`;$('big').dataset.id=p.id;$('big').hidden=false;$('bigClose').focus()}});
+$('bigSay').onclick=()=>{const p=P.find(x=>x.id===$('big').dataset.id);if(p)say(p.ja)};
+$('bigClose').onclick=()=>{$('big').hidden=true};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('big').hidden=true});
+$('nextDay').onclick=()=>{S.shift++;render()};
+$('resetAll').onclick=()=>{S=fresh();show('today')};
+$('depart').onchange=e=>{if(e.target.value){S.depart=e.target.value;render()}};
+$('addBtn').onclick=()=>{const n=$('newName').value.trim();if(!n){$('newName').focus();return}S.items.push({d:+$('newDay').value,n,t:$('newType').value});$('newName').value='';render()};
+
+load();show(S.view||'today');
+}
+</script>
+</body>
+</html>
