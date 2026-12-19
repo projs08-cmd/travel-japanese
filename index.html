@@ -27,6 +27,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{background:var(--red);color:#fff;padding:20px 0 0}
+header .wrap{position:relative}
+.snd{position:absolute;right:16px;top:0;min-height:36px;padding:0 12px;font-size:13px;font-weight:600;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.snd[aria-pressed=false]{opacity:.7}
+header h1{padding-right:84px}
 header h1{font-size:32px;line-height:1.05;margin:0 0 6px;font-weight:800}
 header p{margin:0;opacity:.9;font-size:15px}
 .dday{display:flex;gap:16px;align-items:baseline;margin:16px 0 0;flex-wrap:wrap}
@@ -109,6 +113,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <body>
 <header>
   <div class="wrap">
+    <button id="sndBtn" class="snd" aria-pressed="true">소리 켬</button>
     <h1>발맞춤 일본어</h1>
     <p id="headSub">발맞춤 일정에 맞춰 꼭 필요한 표현만 익혀요</p>
     <div class="dday"><b id="ddayNum">D-14</b><span id="ddayTxt"></span></div>
@@ -415,7 +420,20 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$('big').hidden=true;if(S.ci
 $('resetAll').onclick=()=>{if(!confirm('여행지와 일정, 외운 기록을 모두 지우고 처음부터 시작할까요?'))return;S=fresh();save();show('today');openSetup()};
 $('addBtn').onclick=()=>{const n=$('newName').value.trim();if(!n){$('newName').focus();return}S.items.push({d:+$('newDay').value,n,t:$('newType').value});$('newName').value='';render()};
 
-load();show(S.view||'today');if(!S.city)openSetup();
+// 시작 종소리: 풍경(風鈴)처럼 맑게 울리는 소리를 기기에서 직접 만들어 냅니다. 소리 파일이 필요 없어요.
+let chimed=false;
+function chime(){if(S.sound===false||chimed)return;chimed=true;
+try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ac=new C();if(ac.state==='suspended')ac.resume();
+const out=ac.createGain();out.gain.value=.3;out.connect(ac.destination);const t0=ac.currentTime+.03;
+const strike=(f,t,v)=>[[1,1],[2,.45],[2.76,.32],[5.4,.12],[8.93,.05]].forEach(([r,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*r;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+2.6/Math.sqrt(r));o.connect(g);g.connect(out);o.start(t);o.stop(t+2.8)});
+strike(1318.5,t0,.5);strike(1760,t0+.22,.38);strike(1568,t0+.5,.3);strike(1318.5,t0+.85,.22);
+setTimeout(()=>{try{ac.close()}catch(e){}},4500)}catch(e){}}
+// 휴대폰은 화면을 한 번 누르기 전에는 소리를 막아 두기 때문에, 앱을 열고 처음 누를 때 울려요.
+document.addEventListener('click',e=>{if(!e.target.closest('#sndBtn'))chime()},true);
+function drawSnd(){const on=S.sound!==false;$('sndBtn').setAttribute('aria-pressed',on);$('sndBtn').textContent=on?'소리 켬':'소리 끔';$('sndBtn').setAttribute('aria-label',on?'시작 종소리 켜짐, 누르면 꺼져요':'시작 종소리 꺼짐, 누르면 켜져요')}
+$('sndBtn').onclick=()=>{S.sound=S.sound===false;save();drawSnd();if(S.sound!==false){chimed=false;chime()}};
+load();drawSnd();show(S.view||'today');if(!S.city)openSetup();
 }
 </script>
 </body>
