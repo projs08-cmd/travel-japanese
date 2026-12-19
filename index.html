@@ -32,7 +32,7 @@ header p{margin:0;opacity:.9;font-size:15px}
 .dday{display:flex;gap:16px;align-items:baseline;margin:16px 0 0;flex-wrap:wrap}
 .dday b{font-size:48px;line-height:1;font-weight:800}
 nav{display:flex;margin-top:16px}
-nav button{flex:1;border:0;border-radius:12px 12px 0 0;background:transparent;color:#fff;font-weight:600}
+nav button{flex:1;padding:0 6px;border:0;border-radius:12px 12px 0 0;background:transparent;color:#fff;font-weight:600}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .sample{font-size:13px;color:var(--soft);margin:12px 0 0}
 section{padding:20px 0 40px}
@@ -87,6 +87,19 @@ h2{font-size:22px;margin:0 0 4px}
 .cities button span{font-size:13px;color:var(--soft)}
 .cities button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .cities button[aria-pressed=true] span{color:#fff;opacity:.9}
+.total{background:var(--red);color:#fff;border-radius:20px;padding:20px;margin:8px 0 20px;display:grid;gap:2px}
+.total b{font-size:34px;line-height:1.2;font-weight:800}
+.total span{opacity:.92;font-size:15px}
+.lbl{font-weight:600;font-size:15px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.brow{border-bottom:1px solid var(--line);padding:14px 0}
+.brow .top2{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.brow .top2 b{font-size:17px}
+.brow .won{font-weight:800;font-size:18px;white-space:nowrap}
+.brow .calc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;color:var(--soft);font-size:14px}
+.brow input{width:120px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);font-size:16px;text-align:right}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .period{margin:0 0 8px;padding:14px 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:17px}
 .period b{color:var(--red);font-size:20px}
@@ -103,6 +116,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
       <button role="tab" data-v="plan" aria-selected="false">내 일정</button>
       <button role="tab" data-v="today" aria-selected="true">오늘의 5분</button>
       <button role="tab" data-v="local" aria-selected="false">현지 모드</button>
+      <button role="tab" data-v="budget" aria-selected="false">경비</button>
     </nav>
   </div>
 </header>
@@ -127,6 +141,20 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <button class="main" id="addBtn" style="grid-column:1/-1">일정에 넣기</button>
   </div>
   <p class="sample">처음 보이는 일정은 여행지별 예시예요. 빼고 넣어서 내 일정으로 바꿔 보세요.</p>
+</section>
+
+<section id="v-budget" class="wrap" hidden>
+  <h2 id="budTitle">예상 여행 경비</h2>
+  <p class="sub" id="budSub"></p>
+  <div class="total"><span>예상 총 경비</span><b id="budTotal"></b><span id="budPer"></span></div>
+  <div class="two">
+    <div class="field"><label for="people">인원</label><select id="people"></select></div>
+    <div class="field"><label for="rate">환율 (100엔당 원)</label><input type="number" id="rate" inputmode="decimal" min="1"></div>
+  </div>
+  <div class="field"><span class="lbl">여행 스타일</span><div class="seg" id="style"></div></div>
+  <div id="budRows"></div>
+  <div class="row"><button id="budReset">기본 금액으로 되돌리기</button></div>
+  <p class="sample">기본 금액은 2026년 일본 여행 경비 자료를 참고한 대략적인 예시예요. 항공권과 숙박은 시기에 따라 크게 달라지니, 예약할 때 확인한 금액으로 고쳐 쓰세요.</p>
 </section>
 
 <section id="v-local" class="wrap" hidden>
@@ -317,8 +345,41 @@ const cur=its[S.place];if(!cur){$('local').innerHTML='';return}
 const ps=P.filter(p=>p.s===cur.t||(EXTRA[cur.t]||[]).includes(p.id)).map(fill);
 $('local').innerHTML=ps.map(p=>`<button class="lc" data-big="${p.id}"><div class="ko">${esc(p.ko)}</div><div class="ja jp">${esc(p.ja)}</div><div class="pr">${esc(p.pr)}</div></button>`).join('')}
 
-function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['today','plan','local'].forEach(k=>$('v-'+k).hidden=k!==v);render()}
-function render(){head();if(S.view==='today')drawToday();if(S.view==='plan')drawPlan();if(S.view==='local')drawLocal();save()}
+const FLIGHT={osaka:300000,tokyo:350000,fukuoka:250000,kyoto:300000,sapporo:450000,okinawa:400000,nagoya:300000,yufuin:250000,matsuyama:350000};
+const STY={save:{n:'절약',room:8000,food:3000,move:1500,see:1000,shop:50000},normal:{n:'보통',room:18000,food:6000,move:2000,see:2000,shop:100000},lux:{n:'여유',room:40000,food:14000,move:3500,see:4000,shop:200000}};
+const CM={tokyo:{room:1.2},kyoto:{room:1.15},yufuin:{room:1.4},matsuyama:{room:1.3},okinawa:{move:2}};
+const bud=()=>{if(!S.bud)S.bud={people:2,style:'normal',rate:950,c:{}};return S.bud};
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const num=n=>Math.round(n).toLocaleString('ko-KR');
+function bdef(k){const b=bud(),st=STY[b.style],m=(CM[S.city]||{})[k]||1;
+if(k==='flight')return FLIGHT[S.city]||300000;if(k==='shop')return st.shop;return Math.round(st[k]*m/100)*100}
+const bval=k=>{const v=bud().c[k];return v!=null&&v!==''?+v:bdef(k)};
+function brows(){const b=bud(),p=b.people,n=S.nights,d=days(),rooms=Math.ceil(p/2),r=b.rate/100;
+const rows=[
+{k:'flight',t:'항공권 (왕복)',u:'원 · 1인',x:`× ${p}명`,w:v=>v*p},
+{k:'room',t:'숙박',u:'엔 · 1박 1실',x:n?`× ${n}박 × ${rooms}실`:'당일치기라 숙박 없음',w:v=>v*n*rooms*r,off:!n},
+{k:'food',t:'식비',u:'엔 · 1인 하루',x:`× ${d}일 × ${p}명`,w:v=>v*d*p*r},
+{k:'move',t:'현지 교통',u:'엔 · 1인 하루',x:`× ${d}일 × ${p}명`,w:v=>v*d*p*r},
+{k:'see',t:'관광·입장료',u:'엔 · 1인 하루',x:`× ${d}일 × ${p}명`,w:v=>v*d*p*r},
+{k:'shop',t:'쇼핑·기타',u:'원 · 1인',x:`× ${p}명`,w:v=>v*p}];
+rows.forEach(o=>o.won=o.off?0:o.w(bval(o.k)));return rows}
+function budTotals(){const rows=brows(),tot=rows.reduce((a,o)=>a+o.won,0);rows.forEach(o=>{const el=$('w-'+o.k);if(el)el.textContent=won(o.won)});
+$('budTotal').textContent=won(tot);$('budPer').textContent=`${bud().people}명 기준 · 1인당 약 ${won(tot/bud().people)}`}
+function drawBudget(){const b=bud();$('budTitle').textContent=`${city().n} ${periodTxt(S.nights)} 예상 경비`;
+$('budSub').textContent=`${S.depart.replace(/-/g,'.')} 출국 ~ ${S.ret.replace(/-/g,'.')} 입국 · 금액을 눌러 직접 고칠 수 있어요.`;
+$('people').innerHTML=Array.from({length:8},(_,i)=>`<option value="${i+1}"${i+1===b.people?' selected':''}>${i+1}명</option>`).join('');
+$('rate').value=b.rate;
+$('style').innerHTML=Object.entries(STY).map(([k,v])=>`<button aria-pressed="${k===b.style}" data-style="${k}">${v.n}</button>`).join('');
+$('budRows').innerHTML=brows().map(o=>`<div class="brow"><div class="top2"><b>${o.t}</b><span class="won" id="w-${o.k}"></span></div>
+<div class="calc">${o.off?`<span>${o.x}</span>`:`<input type="number" inputmode="numeric" min="0" step="100" data-bk="${o.k}" value="${bval(o.k)}" aria-label="${o.t} 금액"><span>${o.u} ${o.x}</span>`}</div></div>`).join('');
+budTotals()}
+$('people').onchange=e=>{bud().people=+e.target.value;drawBudget();save()};
+$('rate').oninput=e=>{const v=+e.target.value;if(v>0){bud().rate=v;budTotals();save()}};
+$('style').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=bud().c;bud().style=b.dataset.style;['room','food','move','see','shop'].forEach(k=>delete c[k]);drawBudget();save()});
+$('budRows').addEventListener('input',e=>{const k=e.target.dataset.bk;if(!k)return;bud().c[k]=e.target.value;budTotals();save()});
+$('budReset').onclick=()=>{bud().c={};drawBudget();save()};
+function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['today','plan','local','budget'].forEach(k=>$('v-'+k).hidden=k!==v);render()}
+function render(){head();if(S.view==='today')drawToday();if(S.view==='plan')drawPlan();if(S.view==='local')drawLocal();if(S.view==='budget')drawBudget();save()}
 
 let pickCity='osaka';
 function drawCities(){$('cities').innerHTML=CITIES.map(c=>`<button aria-pressed="${c.k===pickCity}" data-city="${c.k}"><b>${c.n}</b><span>${c.d}</span></button>`).join('')}
@@ -335,7 +396,7 @@ $('cities').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('startBtn').onclick=()=>{if(!drawPeriod())return;const dep=$('depart').value,ret=$('ret').value,n=diff(dep,ret);
 const changed=!S.city||pickCity!==S.city||n!==S.nights;
 if(S.city&&changed&&!confirm('일정이 새 여행지의 예시 일정으로 바뀌어요. 외운 표현 기록은 그대로 남아요. 계속할까요?'))return;
-if(changed){const c=CITIES.find(x=>x.k===pickCity);S.items=c.it.filter(x=>x.d<=n+1).map(x=>({...x}));S.place=0}
+if(changed){const c=CITIES.find(x=>x.k===pickCity);if(S.bud&&pickCity!==S.city)S.bud.c={};S.items=c.it.filter(x=>x.d<=n+1).map(x=>({...x}));S.place=0}
 S.city=pickCity;S.nights=n;S.depart=dep;S.ret=ret;S.start=ymd(new Date());$('setup').hidden=true;show(S.city&&!changed?S.view:'today')};
 $('closeSetup').onclick=()=>{$('setup').hidden=true};
 $('openSetup').onclick=openSetup;
