@@ -39,12 +39,62 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .eyebrow{margin:0 0 2px;font-size:12px;letter-spacing:.2em;opacity:.8}
 .hero h1{font-size:30px;line-height:1.15;margin:0;font-weight:700}
+/* 글자 크기: 본문(각 탭 내용, 여행지 고르기, 크게 보기)만 키워요. 머리 부분과 탭은 그대로 둬요. */
+section.wrap,#setup>.wrap,.big{zoom:var(--fz,1)}
+.snd{white-space:nowrap}
+/* 앱 전체 글자를 조금 작게 */
+body{zoom:.92}
+/* 머리 부분을 한 단계 더 작게 */
+.hero{padding:16px 0 18px}
+.hero h1{font-size:24px}
+.eyebrow{font-size:10.5px!important;letter-spacing:.16em}
+#headSub{font-size:12.5px}
+.hctl{margin:-4px 0 6px}
+.fsz{height:32px;padding:3px 10px}
+.fsz .g1{font-size:10px}.fsz .g2{font-size:15px}
+.snd{min-height:30px;padding:0 12px;font-size:11.5px}
+.bellbtn{margin:4px 0 4px}
+.bellbtn>svg{width:112px!important;height:56px!important}
+.bellbtn .hint{font-size:11px;padding:5px 10px 5px 8px!important}
+.bellbtn .arr{width:20px;height:9px}
+.dday{margin-top:10px;padding:5px!important;gap:8px}
+.dday b{font-size:16px!important;padding:6px 10px!important}
+#ddayTxt{font-size:13px!important}
+.dday .chg{font-size:11px;padding:6px 10px!important}
+.setup .top{padding:26px 0 20px}
+.setup .top h2{font-size:26px!important;margin-bottom:10px!important}
+.setup .top .pick1{font-size:13.5px;padding:7px 14px}
+@media(max-width:374px){.bellbtn>svg{width:96px!important;height:48px!important}.bellbtn{gap:6px}.bellbtn .arr{display:none}}
+.bellbtn .ht{white-space:nowrap}
+@media(max-width:374px){.bellbtn svg{width:118px;height:59px}.bellbtn .hint{padding:6px 10px 6px 8px}}
+.hctl{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:-6px 0 8px}
+.fsz{display:flex;align-items:center;gap:8px;padding:4px 12px;height:36px;border-radius:999px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.35);backdrop-filter:blur(6px);color:#fff;font-weight:700}
+.fsz .g1{font-size:11px;opacity:.85}.fsz .g2{font-size:17px;opacity:.95}
+.fsz .rail{position:relative;width:112px;height:24px}
+.fsz .rail::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:rgb(255 255 255/.35)}
+.fsz .fill{position:absolute;left:8px;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:#fff;width:0;transition:width .2s}
+#fsDots{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
+#fsDots button{position:relative;width:16px;height:24px;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;border-radius:50%}
+#fsDots button::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgb(255 255 255/.55);transition:transform .2s,background .2s,box-shadow .2s}
+#fsDots button::after{content:"";position:absolute;left:-6px;right:-6px;top:-8px;bottom:-8px}
+#fsDots button.on::before{background:#fff}
+#fsDots button[aria-checked=true]::before{transform:scale(1.75);background:#fff;box-shadow:0 0 0 3px rgb(255 255 255/.3),0 1px 4px rgb(0 0 0/.25)}
+#fsDots button:active{transform:none}
 .snd{min-height:34px;padding:0 14px;font-size:12px;font-weight:600;background:rgb(255 255 255/.14);color:#fff;border-color:rgb(255 255 255/.35);backdrop-filter:blur(6px)}
 .snd[aria-pressed=false]{opacity:.65}
 #headSub{margin:0;opacity:.88;font-size:14px}
 .dday{display:inline-flex;gap:12px;align-items:center;margin:14px 0 0;padding:8px 16px 8px 8px;border-radius:999px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.25)}
 .dday b{font-size:22px;line-height:1;font-weight:800;background:#fff;color:var(--hdr);padding:8px 14px;border-radius:999px;font-variant-numeric:tabular-nums}
+.dday{color:#fff;min-height:0;cursor:pointer;box-shadow:none;font-weight:500;display:flex;width:100%;max-width:420px;gap:10px;padding:6px 6px 6px 6px}
+.dday b{white-space:nowrap;font-size:19px!important;padding:8px 12px!important}
+@media(max-width:374px){.dday{gap:8px}.dday b{font-size:17px!important;padding:7px 10px!important}#ddayTxt{font-size:13px}.dday .chg{padding:7px 10px!important}}
+#ddayTxt{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.dday .chg{white-space:nowrap;flex:none;padding:8px 12px!important}
+.dday:hover{background:rgb(255 255 255/.2)}
 .dday span{font-size:14px}
+.dday .chg{display:inline-flex;align-items:center;gap:4px;margin-left:4px;padding:5px 10px;border-radius:999px;background:#fff;color:var(--hdr);font-size:12px;font-weight:700;box-shadow:0 2px 8px rgb(0 0 0/.15);animation:chgpulse 2.8s ease-in-out infinite}
+.dday .chg svg,.tripcard .tbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+@keyframes chgpulse{0%,70%,100%{box-shadow:0 2px 8px rgb(0 0 0/.15),0 0 0 0 rgb(255 255 255/.6)}85%{box-shadow:0 2px 8px rgb(0 0 0/.15),0 0 0 6px rgb(255 255 255/0)}}
 
 /* 범종 애니메이션 */
 .bellbtn{display:flex;align-items:center;gap:10px;background:transparent;border:0;color:#fff;padding:0;margin:8px 0 6px;min-height:0;text-align:left;border-radius:16px;box-shadow:none;-webkit-tap-highlight-color:transparent}
@@ -87,8 +137,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 /* 탭: 위에 붙어 다니는 알약 모양 */
 .tabs{position:sticky;top:0;z-index:5;padding:12px 0 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper)}
-nav button{flex:1 1 auto;min-height:40px;border:0;background:transparent;padding:0 6px;font-size:clamp(11.5px,3.3vw,14px);white-space:nowrap;letter-spacing:-.03em;font-weight:600;color:var(--soft);box-shadow:none}
+nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;min-height:36px;border:0;background:transparent;padding:0 6px;font-size:clamp(11px,3.1vw,13px);white-space:nowrap;letter-spacing:-.03em;font-weight:600;color:var(--soft);box-shadow:none}
 nav button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.06),0 4px 12px rgb(60 35 20/.08)}
 
 section{padding:14px 0 48px;animation:fade .35s ease}
@@ -117,8 +168,13 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
 .field{display:grid;gap:6px;margin-bottom:14px}
 .field label,.lbl{font-weight:600;font-size:13px;color:var(--soft)}
 .field input,.field select,.add input,.add select{min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card);font-size:16px}
-.trip{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:2px}
-.trip button{min-height:38px;font-size:13px}
+.tripcard{position:relative;overflow:hidden;background:var(--card);border-radius:24px;padding:20px 20px 18px;margin:4px 0 14px;box-shadow:var(--shadow);border:2px solid color-mix(in srgb,var(--red) 35%,transparent)}
+.tripcard .kj{position:absolute;right:-6px;top:-10px;font:600 92px/1 "Noto Serif JP",serif;color:var(--red);opacity:.08;font-style:normal;pointer-events:none}
+.tripcard .tlbl{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.tripcard h2{font-size:26px;margin:2px 0 2px;position:relative}
+.tripcard .tdates{margin:0 0 14px;color:var(--soft);font-size:14px;position:relative}
+.tripcard .tbtn{position:relative;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;background:var(--red);border-color:var(--red);color:#fff;font-weight:700;font-size:16px;box-shadow:0 6px 16px rgb(191 53 42/.28)}
+.tripcard .tbtn svg{width:18px;height:18px}
 .day{margin:22px 0 8px;font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--red)}
 .item{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:8px;background:var(--card);border-radius:16px;box-shadow:var(--shadow)}
 .item .n{flex:1;font-weight:600}
@@ -148,6 +204,10 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
 .setup .top{background:var(--wave),linear-gradient(160deg,#c93d31 0%,#a92b23 100%);color:#fff;padding:34px 0 26px;margin-bottom:22px;border-radius:0 0 32px 32px}
 .setup .top h2{font-size:28px;margin:0 0 4px}
 .setup .top p{margin:0;opacity:.88;font-size:14px}
+.setup .top h2{font-size:32px;margin:0 0 12px}
+.setup .top .eyebrow{font-size:12px;letter-spacing:.2em;opacity:.8;margin-bottom:2px}
+.setup .top .pick1{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;opacity:1;font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;background:rgb(255 255 255/.16);border:1px solid rgb(255 255 255/.3)}
+.setup .top .pick1 i{font-style:normal;opacity:.7}
 .cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:24px}
 .cities button{position:relative;overflow:hidden;min-height:84px;text-align:left;padding:14px 16px;border-radius:20px;background:var(--card);border:2px solid transparent;box-shadow:var(--shadow)}
 .cities button b{display:block;font-size:17px;position:relative}
@@ -156,6 +216,16 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
 .cities button[aria-pressed=true]{border-color:var(--red);background:var(--tint)}
 .cities button[aria-pressed=true] .kj{opacity:.2}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.dates{display:grid;gap:10px;margin-bottom:12px}
+.dfield{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 10px;padding:12px 14px 14px;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.dfield label{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dfield .dk{font-size:15px}
+.dfield .dlong{justify-self:end;font-size:13px;color:var(--red);font-weight:600;white-space:nowrap}
+.dfield .dlong:empty{display:none}
+.dfield input{grid-column:1/-1;display:block;width:100%;min-width:0;min-height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);font-size:17px;font-weight:600;letter-spacing:.01em;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none;text-align:left;line-height:50px}
+.dfield input::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+.dfield input::-webkit-datetime-edit{padding:0}
+.dfield input::-webkit-calendar-picker-indicator{width:22px;height:22px;opacity:.7;cursor:pointer}
 .period{margin:0 0 8px;padding:14px 18px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);font-size:15px}
 .period b{color:var(--red);font-size:20px;margin-left:4px}
 
@@ -256,13 +326,26 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
 .hhd{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px}
 .hhd b{font-size:13px;letter-spacing:.08em;color:var(--red)}
 .hhd button{min-height:32px;padding:0 12px;font-size:12px}
-#toast{border-radius:999px!important;box-shadow:0 8px 24px rgb(0 0 0/.2)}
+.cfm{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:rgb(20 14 10/.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.cfm[hidden]{display:none}
+.cfmbox{width:100%;max-width:360px;background:var(--card);color:var(--ink);border-radius:24px;padding:22px 20px 18px;box-shadow:0 20px 50px rgb(0 0 0/.3);animation:fade .2s ease}
+.cfmbox p{margin:0;font-size:16px;line-height:1.6;font-weight:500}
+.cfmbox .row{margin-top:18px}
+#toast{font-size:13.5px;padding:10px 16px!important;border-radius:999px!important;box-shadow:0 8px 24px rgb(0 0 0/.2)}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <div class="hrow"><div><p class="eyebrow jp">旅の日本語 · 하루 5분</p><h1>발맞춤 일본어</h1></div><button id="sndBtn" class="snd" aria-pressed="true">소리 켬</button></div>
+    <div class="hctl">
+      <div class="fsz" role="radiogroup" aria-label="글자 크기">
+        <span class="g1" aria-hidden="true">가</span>
+        <div class="rail"><i class="fill" id="fsFill"></i><span id="fsDots"></span></div>
+        <span class="g2" aria-hidden="true">가</span>
+      </div>
+      <button id="sndBtn" class="snd" aria-pressed="true">소리 켬</button>
+    </div>
+    <div class="hrow"><div><p class="eyebrow jp">旅の日本語 · 하루 5분</p><h1>발맞춤 일본어</h1></div></div>
     <button id="bellBtn" class="bellbtn invite" aria-label="범종 치기">
       <svg viewBox="0 0 200 100" aria-hidden="true">
         <rect x="6" y="4" width="188" height="6" rx="3" class="w"/>
@@ -283,7 +366,7 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
       <span class="hint" aria-hidden="true"><svg class="arr" viewBox="0 0 30 12"><path d="M8 1 3 6l5 5"/><path d="M17 1l-5 5 5 5"/><path d="M26 1l-5 5 5 5"/></svg><span class="ht">눌러서 종을 쳐 보세요</span></span>
     </button>
     <p id="headSub">발맞춤 일정에 맞춰 꼭 필요한 표현만 익혀요</p>
-    <div class="dday"><b id="ddayNum">D-14</b><span id="ddayTxt"></span></div>
+    <button class="dday" id="tripChip" aria-label="여행지와 기간 바꾸기"><b id="ddayNum">D-14</b><span id="ddayTxt"></span><span class="chg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>바꾸기</span></button>
   </div>
 </header>
 <div class="tabs"><div class="wrap">
@@ -316,8 +399,14 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
 </section>
 
 <section id="v-plan" class="wrap" hidden>
-  <div class="trip"><h2 id="planTitle"></h2><button id="openSetup">여행지·기간 바꾸기</button></div>
-  <p class="sub" id="planSub"></p>
+  <div class="tripcard">
+    <i class="kj" id="planKj" aria-hidden="true"></i>
+    <p class="tlbl">나의 여행</p>
+    <h2 id="planTitle"></h2>
+    <p class="tdates" id="planSub"></p>
+    <button class="tbtn" id="openSetup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>여행지·기간 바꾸기</button>
+  </div>
+  <p class="sub">장소 종류를 읽고 필요한 표현만 골라요.</p>
   <div id="items"></div>
   <p class="day">일정 추가</p>
   <div class="add">
@@ -400,12 +489,12 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
 </section>
 
 <div class="setup" id="setup" hidden role="dialog" aria-modal="true" aria-labelledby="setupTitle">
-  <div class="top"><div class="wrap"><h2 id="setupTitle">어디로 가세요?</h2><p>여행지를 고르면 그곳 일정에 맞는 표현을 골라 드려요.</p></div></div>
+  <div class="top"><div class="wrap"><p class="eyebrow jp">旅の日本語 · 하루 5분</p><h2 id="setupTitle">발맞춤 일본어</h2><p class="pick1"><span>여행지</span><i aria-hidden="true">·</i><span>여행 기간 선택</span></p></div></div>
   <div class="wrap">
     <div class="cities" id="cities"></div>
-    <div class="two">
-      <div class="field"><label for="depart">출국일</label><input type="date" id="depart"></div>
-      <div class="field"><label for="ret">입국일</label><input type="date" id="ret"></div>
+    <div class="dates">
+      <div class="dfield"><label for="depart"><span class="dk">✈</span>출국일</label><span class="dlong" id="departTxt"></span><input type="date" id="depart"></div>
+      <div class="dfield"><label for="ret"><span class="dk">🏠</span>입국일</label><span class="dlong" id="retTxt"></span><input type="date" id="ret"></div>
     </div>
     <p class="period" id="period" aria-live="polite"></p>
     <div class="row" style="margin-bottom:40px"><button class="main" id="startBtn">이 여행으로 시작</button><button id="closeSetup" hidden>닫기</button></div>
@@ -413,6 +502,9 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
 </div>
 
 <div id="toast" hidden role="status" style="position:fixed;left:16px;right:16px;bottom:20px;max-width:480px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;z-index:10;text-align:center"></div>
+<div class="cfm" id="cfm" hidden role="alertdialog" aria-modal="true" aria-labelledby="cfmMsg">
+  <div class="cfmbox"><p id="cfmMsg"></p><div class="row"><button id="cfmNo">취소</button><button class="main" id="cfmYes">확인</button></div></div>
+</div>
 <div class="big" id="big" hidden role="dialog" aria-modal="true">
   <p class="ja jp" id="bigJa"></p><p class="ko" id="bigKo"></p>
   <div class="row"><button class="main" id="bigSay">듣기</button><button id="bigClose">닫기</button></div>
@@ -483,44 +575,52 @@ const P=[
 const EXTRA={cafe:['f1','f13','f14'],stay:['f1'],move:['f1'],shop:['f1','f14'],see:['f1','m6'],onsen:['f1','s3']};
 const T={food:'식당',cafe:'카페',stay:'숙소',onsen:'온천·료칸',move:'교통',shop:'쇼핑',see:'관광'};
 const TRAIN={ja:'電車',pr:'덴샤',ko:'전철'};
+// 여행지별 일정 재료: a=첫날 도착, f=첫날 저녁, m=가운데 날 추천 묶음(하루씩), l=마지막 날 오전, z=마지막 날 출발
 const CITIES=[
-{k:'osaka',n:'오사카',d:'먹방·쇼핑',st:{ja:'なんば',pr:'난바',ko:'난바'},it:[
-{d:1,n:'간사이 공항 도착',t:'move'},{d:1,n:'난바 호텔 체크인',t:'stay'},{d:1,n:'도톤보리 오코노미야키',t:'food'},
-{d:2,n:'오사카성',t:'see'},{d:2,n:'우메다 카페',t:'cafe'},{d:2,n:'신사이바시 쇼핑',t:'shop'},
-{d:3,n:'구로몬 시장 먹거리',t:'food'},{d:3,n:'간사이 공항 출발',t:'move'}]},
-{k:'tokyo',n:'도쿄',d:'대도시·핫플',st:{ja:'新宿',pr:'신주쿠',ko:'신주쿠'},it:[
-{d:1,n:'하네다 공항 도착',t:'move'},{d:1,n:'신주쿠 호텔 체크인',t:'stay'},{d:1,n:'신주쿠 라멘',t:'food'},
-{d:2,n:'아사쿠사 센소지',t:'see'},{d:2,n:'시부야 카페',t:'cafe'},{d:2,n:'하라주쿠 쇼핑',t:'shop'},
-{d:3,n:'쓰키지 장외시장',t:'food'},{d:3,n:'하네다 공항 출발',t:'move'}]},
-{k:'fukuoka',n:'후쿠오카',d:'가깝고 맛있는',st:{ja:'博多',pr:'하카타',ko:'하카타'},it:[
-{d:1,n:'후쿠오카 공항 도착',t:'move'},{d:1,n:'하카타 호텔 체크인',t:'stay'},{d:1,n:'나카스 포장마차',t:'food'},
-{d:2,n:'다자이후 텐만구',t:'see'},{d:2,n:'텐진 카페',t:'cafe'},{d:2,n:'캐널시티 쇼핑',t:'shop'},
-{d:3,n:'하카타역 돈코츠 라멘',t:'food'},{d:3,n:'후쿠오카 공항 출발',t:'move'}]},
-{k:'kyoto',n:'교토',d:'절·옛 거리',st:{ja:'京都',pr:'쿄-토',ko:'교토'},it:[
-{d:1,n:'교토역 도착',t:'move'},{d:1,n:'교토역 호텔 체크인',t:'stay'},{d:1,n:'니시키 시장',t:'food'},
-{d:2,n:'후시미 이나리 신사',t:'see'},{d:2,n:'기온 말차 카페',t:'cafe'},{d:2,n:'기요미즈데라',t:'see'},
-{d:3,n:'아라시야마 대나무숲',t:'see'},{d:3,n:'교토역 기념품 쇼핑',t:'shop'}]},
-{k:'sapporo',n:'삿포로',d:'눈·해산물',st:{ja:'札幌',pr:'삿포로',ko:'삿포로'},it:[
-{d:1,n:'신치토세 공항 도착',t:'move'},{d:1,n:'스스키노 호텔 체크인',t:'stay'},{d:1,n:'수프카레',t:'food'},
-{d:2,n:'오타루 운하',t:'see'},{d:2,n:'오타루 디저트 카페',t:'cafe'},{d:2,n:'다누키코지 쇼핑',t:'shop'},
-{d:3,n:'니조 시장 해산물',t:'food'},{d:3,n:'신치토세 공항 출발',t:'move'}]},
-{k:'okinawa',n:'오키나와',d:'바다·휴양',st:{ja:'県庁前',pr:'켄쵸-마에',ko:'겐초마에'},vh:{ja:'モノレール',pr:'모노레-루',ko:'모노레일'},it:[
-{d:1,n:'나하 공항 도착',t:'move'},{d:1,n:'국제거리 호텔 체크인',t:'stay'},{d:1,n:'오키나와 소바',t:'food'},
-{d:2,n:'츄라우미 수족관',t:'see'},{d:2,n:'바닷가 카페',t:'cafe'},
-{d:3,n:'국제거리 쇼핑',t:'shop'},{d:3,n:'슈리성',t:'see'},{d:3,n:'나하 공항 출발',t:'move'}]},
-{k:'nagoya',n:'나고야',d:'성·장어덮밥',st:{ja:'名古屋',pr:'나고야',ko:'나고야'},it:[
-{d:1,n:'주부 공항 도착',t:'move'},{d:1,n:'나고야역 호텔 체크인',t:'stay'},{d:1,n:'히쓰마부시(장어덮밥)',t:'food'},
-{d:2,n:'나고야성',t:'see'},{d:2,n:'사카에 모닝 카페',t:'cafe'},{d:2,n:'오스 상점가 쇼핑',t:'shop'},
-{d:3,n:'미소카츠',t:'food'},{d:3,n:'주부 공항 출발',t:'move'}]},
-{k:'yufuin',n:'유후인·벳푸',d:'온천·료칸',st:{ja:'由布院',pr:'유후인',ko:'유후인'},it:[
-{d:1,n:'후쿠오카 공항 도착',t:'move'},{d:1,n:'유후인행 버스',t:'move'},{d:1,n:'유후인 료칸 체크인',t:'onsen'},
-{d:2,n:'긴린코 호수',t:'see'},{d:2,n:'유노쓰보 거리 카페',t:'cafe'},{d:2,n:'벳푸 지옥 순례',t:'see'},
-{d:3,n:'벳푸 온천 입욕',t:'onsen'},{d:3,n:'기념품 쇼핑',t:'shop'}]},
-{k:'matsuyama',n:'마쓰야마',d:'소도시·온천',st:{ja:'道後温泉',pr:'도-고온센',ko:'도고온천'},it:[
-{d:1,n:'마쓰야마 공항 도착',t:'move'},{d:1,n:'도고 온천 료칸 체크인',t:'onsen'},{d:1,n:'도미밥(다이메시)',t:'food'},
-{d:2,n:'마쓰야마성',t:'see'},{d:2,n:'오카이도 카페',t:'cafe'},{d:2,n:'오카이도 상점가 쇼핑',t:'shop'},
-{d:3,n:'도고 온천 본관',t:'onsen'},{d:3,n:'마쓰야마 공항 출발',t:'move'}]}
+{k:'osaka',n:'오사카',d:'먹방·쇼핑',st:{ja:'なんば',pr:'난바',ko:'난바'},
+a:['간사이 공항 도착|move','난바 호텔 체크인|stay'],f:['도톤보리 오코노미야키|food'],
+m:[['오사카성|see','우메다 카페|cafe','신사이바시 쇼핑|shop'],['유니버설 스튜디오 재팬|see','유니버설 시티워크 저녁|food'],['나라 당일치기 · 도다이지와 사슴공원|see','나라마치 카페|cafe'],['신세카이 쿠시카츠|food','츠텐카쿠 전망대|see','덴덴타운 쇼핑|shop'],['교토 당일치기 · 후시미 이나리|see','기온 거리 산책|see','교토 말차 카페|cafe'],['고베 당일치기 · 기타노 이진칸|see','고베규 스테이크|food']],
+l:['구로몬 시장 먹거리|food'],z:['호텔 체크아웃|stay','간사이 공항 출발|move']},
+{k:'tokyo',n:'도쿄',d:'대도시·핫플',st:{ja:'新宿',pr:'신주쿠',ko:'신주쿠'},
+a:['하네다 공항 도착|move','신주쿠 호텔 체크인|stay'],f:['신주쿠 라멘|food'],
+m:[['아사쿠사 센소지|see','도쿄 스카이트리|see','몬자야키 저녁|food'],['시부야 스크램블 교차로|see','시부야 카페|cafe','하라주쿠 쇼핑|shop'],['오다이바 팀랩|see','오다이바 쇼핑몰|shop'],['우에노 공원|see','아메요코 시장|shop','이자카야 저녁|food'],['가마쿠라 당일치기 · 대불|see','에노시마 섬 산책|see','시라스동|food'],['하코네 당일치기 · 온천|onsen','오와쿠다니 전망|see']],
+l:['쓰키지 장외시장|food'],z:['호텔 체크아웃|stay','하네다 공항 출발|move']},
+{k:'fukuoka',n:'후쿠오카',d:'가깝고 맛있는',st:{ja:'博多',pr:'하카타',ko:'하카타'},
+a:['후쿠오카 공항 도착|move','하카타 호텔 체크인|stay'],f:['나카스 포장마차|food'],
+m:[['다자이후 텐만구|see','다자이후 카페|cafe','텐진 쇼핑|shop'],['오호리 공원|see','공원 앞 카페|cafe','캐널시티 하카타|shop'],['유후인 당일치기 · 긴린코 호수|see','유노쓰보 거리 구경|shop'],['후쿠오카 타워와 모모치 해변|see','모츠나베 저녁|food'],['이토시마 해변 카페|cafe','부부바위 전망|see'],['기타큐슈 모지코 레트로|see','야키카레|food']],
+l:['하카타역 돈코츠 라멘|food'],z:['호텔 체크아웃|stay','후쿠오카 공항 출발|move']},
+{k:'kyoto',n:'교토',d:'절·옛 거리',st:{ja:'京都',pr:'쿄-토',ko:'교토'},
+a:['간사이 공항 도착|move','교토역 호텔 체크인|stay'],f:['니시키 시장|food'],
+m:[['후시미 이나리 신사|see','기온 말차 카페|cafe','기요미즈데라|see'],['아라시야마 대나무숲|see','도게쓰교 다리|see','유도후(두부 요리)|food'],['긴카쿠지|see','철학의 길 산책|see','교토 우동|food'],['킨카쿠지|see','니조성|see'],['나라 당일치기 · 사슴공원|see','나라마치 카페|cafe'],['우지 당일치기 · 뵤도인|see','우지 말차 디저트|cafe']],
+l:['교토역 기념품 쇼핑|shop'],z:['호텔 체크아웃|stay','간사이 공항 출발|move']},
+{k:'sapporo',n:'삿포로',d:'눈·해산물',st:{ja:'札幌',pr:'삿포로',ko:'삿포로'},
+a:['신치토세 공항 도착|move','스스키노 호텔 체크인|stay'],f:['수프카레|food'],
+m:[['오타루 운하|see','오타루 디저트 카페|cafe','오르골당 구경|shop'],['오도리 공원과 TV 타워|see','다누키코지 쇼핑|shop','징기스칸 저녁|food'],['시로이 코이비토 파크|see','모이와산 야경|see'],['조잔케이 온천|onsen','삿포로 맥주 박물관|see'],['비에이·후라노 당일치기|see','농장 카페|cafe'],['홋카이도 신궁|see','라멘 골목|food']],
+l:['니조 시장 해산물|food'],z:['호텔 체크아웃|stay','신치토세 공항 출발|move']},
+{k:'okinawa',n:'오키나와',d:'바다·휴양',st:{ja:'県庁前',pr:'켄쵸-마에',ko:'겐초마에'},vh:{ja:'モノレール',pr:'모노레-루',ko:'모노레일'},
+a:['나하 공항 도착|move','국제거리 호텔 체크인|stay'],f:['오키나와 소바|food'],
+m:[['츄라우미 수족관|see','바닷가 카페|cafe','고우리 대교|see'],['슈리성|see','국제거리 쇼핑|shop'],['아메리칸 빌리지|shop','선셋 비치|see','타코라이스|food'],['만좌모 절벽|see','해변 스노클링|see'],['세나가지마 우미카지 테라스|cafe','아시비나 아울렛|shop'],['남부 해안 드라이브|see','바다 전망 식당|food']],
+l:['마키시 공설시장|food'],z:['호텔 체크아웃|stay','나하 공항 출발|move']},
+{k:'nagoya',n:'나고야',d:'성·장어덮밥',st:{ja:'名古屋',pr:'나고야',ko:'나고야'},
+a:['주부 공항 도착|move','나고야역 호텔 체크인|stay'],f:['히쓰마부시(장어덮밥)|food'],
+m:[['나고야성|see','사카에 모닝 카페|cafe','오스 상점가 쇼핑|shop'],['도요타 산업기술기념관|see','미소카츠|food'],['이누야마성 당일치기|see','성 아래 옛 거리 구경|shop'],['아쓰타 신궁|see','기시멘 우동|food'],['시라카와고 당일치기|see'],['레고랜드 재팬|see','항구 쪽 카페|cafe']],
+l:['나고야역 기념품 쇼핑|shop'],z:['호텔 체크아웃|stay','주부 공항 출발|move']},
+{k:'yufuin',n:'유후인·벳푸',d:'온천·료칸',st:{ja:'由布院',pr:'유후인',ko:'유후인'},
+a:['후쿠오카 공항 도착|move','유후인행 버스|move','유후인 료칸 체크인|onsen'],f:['료칸 저녁 식사|food'],
+m:[['긴린코 호수|see','유노쓰보 거리 카페|cafe','유노쓰보 거리 구경|shop'],['벳푸 지옥 순례|see','벳푸 온천 입욕|onsen','도리텐(닭튀김)|food'],['다카사키산 원숭이 공원|see','효탄 온천|onsen'],['유후인 노천탕|onsen','동네 카페|cafe'],['우사 신궁|see','오이타 시내 구경|shop']],
+l:['유후인 기념품 쇼핑|shop'],z:['료칸 체크아웃|stay','후쿠오카 공항 출발|move']},
+{k:'matsuyama',n:'마쓰야마',d:'소도시·온천',st:{ja:'道後温泉',pr:'도-고온센',ko:'도고온천'},
+a:['마쓰야마 공항 도착|move','도고 온천 료칸 체크인|onsen'],f:['도미밥(다이메시)|food'],
+m:[['마쓰야마성|see','오카이도 카페|cafe','오카이도 상점가 쇼핑|shop'],['도고 온천 본관|onsen','봇짱 열차 타기|move'],['시마나미 해도 자전거|see','바닷가 식당|food'],['우치코 옛 거리|see','시모나다역 노을|see']],
+l:['도고 하이카라 거리 기념품|shop'],z:['료칸 체크아웃|stay','마쓰야마 공항 출발|move']}
 ];
+const FREE=[['자유 일정 · 쇼핑|shop','동네 카페|cafe'],['자유 일정 · 맛집 탐방|food','동네 산책|see']];
+// 기간에 맞춰 일정 만들기: 첫날은 도착·체크인, 가운데 날은 추천 묶음을 차례로, 마지막 날은 체크아웃 → 마지막 들를 곳 → 출발
+function buildPlan(c,nights){const it=(arr,d)=>arr.map(x=>{const [n,t]=x.split('|');return {d,n,t}});const days=nights+1;
+if(days===1)return it([c.a[0],...c.f,c.m[0][0],c.z[c.z.length-1]],1);
+let out=[...it(c.a,1),...it(c.f,1)];
+for(let d=2;d<days;d++){const i=d-2;out=out.concat(it(i<c.m.length?c.m[i]:FREE[(i-c.m.length)%FREE.length],d))}
+return out.concat(it([c.z[0],...c.l,...c.z.slice(1)],days))}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -557,7 +657,7 @@ ${p.re?`<div class="more"><b>이렇게 물어볼 수 있어요</b><br><span clas
 ${p.tip?`<div class="more"><b>팁</b> ${esc(p.tip)}</div>`:''}
 <div class="row"><button data-say="${p.id}">듣기</button><button class="${l?'':'main'}" data-learn="${p.id}">${l?'다시 볼래요':'외웠어요'}</button></div></div>`}
 
-function head(){const n=daysTo();$('ddayNum').textContent=n>0?`D-${n}`:n===0?'D-DAY':'여행 중';const {list}=plan();$('ddayTxt').textContent=S.city?`${city().n} · 고른 표현 ${list.length}개`:'';$('headSub').textContent=S.city?`${city().n} ${periodTxt(S.nights)} 일정에 맞춰 꼭 필요한 표현만 익혀요`:'발맞춤 일정에 맞춰 꼭 필요한 표현만 익혀요'}
+function head(){const n=daysTo();$('ddayNum').textContent=n>0?`D-${n}`:n===0?'D-DAY':'여행 중';const {list}=plan();$('ddayTxt').textContent=S.city?`${city().n} · ${periodTxt(S.nights)}`:'';$('headSub').textContent=S.city?`${city().n} ${periodTxt(S.nights)} 일정에 맞춰 꼭 필요한 표현만 익혀요`:'발맞춤 일정에 맞춰 꼭 필요한 표현만 익혀요'}
 
 function drawToday(){const {list,per,idx}=plan();const learned=list.filter(p=>S.learned[p.id]).length;
 $('prog').style.width=list.length?`${learned/list.length*100}%`:'0';
@@ -568,7 +668,7 @@ else{day=list.filter(p=>!S.learned[p.id]).slice(0,5);if(!day.length)day=list.sli
 $('cards').innerHTML=day.map(card).join('')}
 
 function drawPlan(){$('planTitle').textContent=`${city().n} ${periodTxt(S.nights)}`;
-$('planSub').textContent=`${S.depart.replace(/-/g,'.')} 출국 ~ ${S.ret.replace(/-/g,'.')} 입국 · 장소 종류를 읽고 필요한 표현만 골라요.`;
+$('planSub').textContent=`${S.depart.replace(/-/g,'.')} 출국 ~ ${S.ret.replace(/-/g,'.')} 입국`;$('planKj').textContent=KJ[S.city]||'';
 $('newDay').innerHTML=Array.from({length:days()},(_,i)=>`<option value="${i+1}">${i+1}일차</option>`).join('');
 let h='';for(let d=1;d<=days();d++){const its=S.items.map((x,i)=>({...x,i})).filter(x=>x.d===d);h+=`<p class="day">${d}일차</p>`;
 h+=its.length?its.map(x=>{const c=P.filter(p=>p.s===x.t).length;return `<div class="item"><div class="n">${esc(x.n)}<div class="t">${T[x.t]}</div></div><span class="chip on">표현 ${c}개</span><button class="x" data-del="${x.i}" aria-label="${esc(x.n)} 빼기">빼기</button></div>`}).join(''):'<p class="sub">아직 일정이 없어요.</p>'}
@@ -722,13 +822,14 @@ $('dirSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('jaForm').onsubmit=e=>{e.preventDefault();const q=$('jaIn').value.trim();if(!q){$('jaIn').focus();return}addHeard(q,true,jdir);$('jaIn').value='';grow($('jaIn'))};
 $('jaIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('jaForm').requestSubmit()}});
 micState();
-function show(v){if(v!=='listen'&&listening)stopListen();S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['today','plan','local','listen','budget'].forEach(k=>$('v-'+k).hidden=k!==v);render()}
+function show(v){if(v!=='listen'&&listening)stopListen();S.view=v;{const tb=document.querySelector(`nav [data-v="${v}"]`);if(tb&&tb.scrollIntoView)try{tb.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['today','plan','local','listen','budget'].forEach(k=>$('v-'+k).hidden=k!==v);render()}
 function render(){head();if(S.view==='today'){drawToday();drawMine()}if(S.view==='plan')drawPlan();if(S.view==='local')drawLocal();if(S.view==='budget')drawBudget();save()}
 
 let pickCity='osaka';
 const KJ={osaka:'大阪',tokyo:'東京',fukuoka:'福岡',kyoto:'京都',sapporo:'札幌',okinawa:'沖縄',nagoya:'名古屋',yufuin:'由布院',matsuyama:'松山'};
 function drawCities(){$('cities').innerHTML=CITIES.map(c=>`<button aria-pressed="${c.k===pickCity}" data-city="${c.k}"><i class="kj" aria-hidden="true">${KJ[c.k]}</i><b>${c.n}</b><span>${c.d}</span></button>`).join('')}
-function drawPeriod(){const a=$('depart').value,b=$('ret').value,el=$('period');$('ret').min=a||'';
+const longDate=v=>{if(!v)return '';const d=parse(v);return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`};
+function drawPeriod(){const a=$('depart').value,b=$('ret').value,el=$('period');$('ret').min=a||'';$('departTxt').textContent=longDate(a);$('retTxt').textContent=longDate(b);
 let ok=false;if(!a||!b)el.innerHTML='출국일과 입국일을 골라 주세요.';
 else{const n=diff(a,b);if(n<0)el.innerHTML='<b>입국일이 출국일보다 빨라요.</b> 날짜를 다시 골라 주세요.';
 else if(n>MAXN)el.innerHTML=`<b>${MAXN}박까지만</b> 고를 수 있어요.`;
@@ -736,15 +837,19 @@ else{el.innerHTML=`기간 <b>${periodTxt(n)}</b>`;ok=true}}
 el.classList.toggle('err',!ok);$('startBtn').disabled=!ok;return ok}
 $('depart').addEventListener('input',()=>{const a=$('depart').value,b=$('ret').value;if(a&&(!b||diff(a,b)<0))$('ret').value=addDays(a,2);drawPeriod()});
 $('ret').addEventListener('input',drawPeriod);
-function openSetup(){pickCity=S.city||'osaka';drawCities();$('depart').value=S.depart;$('ret').value=S.ret;drawPeriod();$('closeSetup').hidden=!S.city;$('setupTitle').textContent=S.city?'여행지·기간 바꾸기':'어디로 가세요?';$('setup').hidden=false;$('setup').scrollTop=0}
+function openSetup(){pickCity=S.city||'osaka';drawCities();$('depart').value=S.depart;$('ret').value=S.ret;drawPeriod();$('closeSetup').hidden=!S.city;$('setup').hidden=false;$('setup').scrollTop=0}
 $('cities').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pickCity=b.dataset.city;drawCities()}});
-$('startBtn').onclick=()=>{if(!drawPeriod())return;const dep=$('depart').value,ret=$('ret').value,n=diff(dep,ret);
+// 확인 창: 휴대폰 기본 확인 창(confirm)은 일부 앱 안 브라우저나 미리보기에서 막혀서, 앱 안에 직접 만든 창을 써요.
+function ask(msg,yes){return new Promise(ok=>{$('cfmMsg').textContent=msg;$('cfmYes').textContent=yes||'확인';$('cfm').hidden=false;$('cfmYes').focus();
+const done=v=>{$('cfm').hidden=true;$('cfmYes').onclick=$('cfmNo').onclick=null;ok(v)};$('cfmYes').onclick=()=>done(true);$('cfmNo').onclick=()=>done(false)})}
+$('startBtn').onclick=async()=>{if(!drawPeriod())return;const dep=$('depart').value,ret=$('ret').value,n=diff(dep,ret);
 const changed=!S.city||pickCity!==S.city||n!==S.nights;
-if(S.city&&changed&&!confirm('일정이 새 여행지의 예시 일정으로 바뀌어요. 외운 표현 기록은 그대로 남아요. 계속할까요?'))return;
-if(changed){const c=CITIES.find(x=>x.k===pickCity);if(S.bud&&pickCity!==S.city)S.bud.c={};S.items=c.it.filter(x=>x.d<=n+1).map(x=>({...x}));S.place=0}
-S.city=pickCity;S.nights=n;S.depart=dep;S.ret=ret;S.start=ymd(new Date());$('setup').hidden=true;show(S.city&&!changed?S.view:'today')};
+if(S.city&&changed&&!await ask(`${CITIES.find(x=>x.k===pickCity).n} ${periodTxt(n)} 여행으로 바꿀까요? 일정은 새 여행지의 예시 일정으로 바뀌고, 외운 표현 기록은 그대로 남아요.`,'바꾸기'))return;
+if(changed){const c=CITIES.find(x=>x.k===pickCity);if(S.bud&&pickCity!==S.city)S.bud.c={};S.items=buildPlan(c,n);S.place=0}
+S.city=pickCity;S.nights=n;S.depart=dep;S.ret=ret;S.start=ymd(new Date());$('setup').hidden=true;show(changed?'plan':S.view);note(`${city().n} ${periodTxt(n)} 여행으로 바꿨어요.`)};
 $('closeSetup').onclick=()=>{$('setup').hidden=true};
 $('openSetup').onclick=openSetup;
+$('tripChip').onclick=openSetup;
 
 $('newType').innerHTML=Object.entries(T).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v!==S.view)tabBell();show(b.dataset.v)});
@@ -756,8 +861,8 @@ if(d.place!==undefined){S.place=d.place==='mine'?'mine':+d.place;render()}
 if(d.big){const p=get(d.big);if(!p)return;$('bigJa').textContent=p.ja;$('bigKo').textContent=p.pr?`${p.ko} · ${p.pr}`:p.ko;$('big').dataset.id=p.id;$('big').dataset.ja=p.ja;$('big').hidden=false;$('bigClose').focus()}});
 $('bigSay').onclick=()=>{const t=$('big').dataset.ja;if(t)say(t)};
 $('bigClose').onclick=()=>{$('big').hidden=true};
-addEventListener('keydown',e=>{if(e.key==='Escape'){$('big').hidden=true;if(S.city)$('setup').hidden=true}});
-$('resetAll').onclick=()=>{if(!confirm('여행지와 일정, 외운 기록을 모두 지우고 처음부터 시작할까요?'))return;{const m=S.mine;S=fresh();if(m)S.mine=m}save();show('today');openSetup()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cfm').hidden){$('cfmNo').click();return}if(e.key==='Escape'){$('big').hidden=true;if(S.city)$('setup').hidden=true}});
+$('resetAll').onclick=async()=>{if(!await ask('여행지와 일정, 외운 기록을 모두 지우고 처음부터 시작할까요? 저장한 내 문장과 글자 크기는 남아요.','처음부터'))return;{const m=S.mine,f=S.fs5;S=fresh();if(m)S.mine=m;S.fs5=f}save();show('today');openSetup()};
 $('addBtn').onclick=()=>{const n=$('newName').value.trim();if(!n){$('newName').focus();return}S.items.push({d:+$('newDay').value,n,t:$('newType').value});$('newName').value='';render()};
 
 // 범종 소리: 절의 범종(梵鐘)처럼 낮고 길게 "웅~" 울리는 소리를 기기에서 직접 만들어 냅니다. 소리 파일이 필요 없어요.
@@ -782,9 +887,19 @@ let bellT=0;
 $('bellBtn').onclick=()=>{const b=$('bellBtn');chimed=true;b.classList.remove('invite');b.querySelector('.ht').textContent='한 번 더 쳐 볼까요?';b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');
 clearTimeout(bellT);bellT=setTimeout(()=>bell(1,.32),matchMedia('(prefers-reduced-motion: reduce)').matches?0:600)};
 $('bellBtn').addEventListener('animationend',e=>{if(e.target.closest('.ripples')&&e.target===e.target.parentNode.lastElementChild)$('bellBtn').classList.remove('hit')});
+// 글자 크기: 화면 전체를 4단계로 키우고 줄여요. 고른 크기는 다음에 열어도 그대로예요.
+const FS=[{z:.76,n:'가장 작게'},{z:.83,n:'작게'},{z:.9,n:'보통'},{z:1,n:'크게'},{z:1.12,n:'가장 크게'}];
+$('fsDots').innerHTML=FS.map((f,i)=>`<button role="radio" data-fs="${i}" aria-label="글자 크기 ${i+1}단계 · ${f.n}" aria-checked="false"></button>`).join('');
+function applyFs(){let i=S.fs5==null?2:S.fs5;i=Math.max(0,Math.min(FS.length-1,i));S.fs5=i;
+document.documentElement.style.setProperty('--fz',FS[i].z);
+document.querySelectorAll('#fsDots button').forEach((b,k)=>{b.setAttribute('aria-checked',k===i);b.classList.toggle('on',k<=i);b.tabIndex=k===i?0:-1});
+$('fsFill').style.width=`calc((100% - 16px) * ${i/(FS.length-1)})`}
+$('fsDots').addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(!b)return;S.fs5=+b.dataset.fs;applyFs();save();note(`글자 크기: ${FS[S.fs5].n}`)});
+$('fsDots').addEventListener('keydown',e=>{const d=e.key==='ArrowRight'||e.key==='ArrowUp'?1:e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:0;if(!d)return;e.preventDefault();
+S.fs5=Math.max(0,Math.min(FS.length-1,(S.fs5??2)+d));applyFs();save();document.querySelector(`#fsDots [data-fs="${S.fs5}"]`).focus()});
 function drawSnd(){const on=S.sound!==false;$('sndBtn').setAttribute('aria-pressed',on);$('sndBtn').textContent=on?'소리 켬':'소리 끔';$('sndBtn').setAttribute('aria-label',on?'시작 종소리 켜짐, 누르면 꺼져요':'시작 종소리 꺼짐, 누르면 켜져요')}
 $('sndBtn').onclick=()=>{S.sound=S.sound===false;save();drawSnd();if(S.sound!==false)bell(1,.32)};
-load();drawSnd();show(S.view||'today');if(!S.city)openSetup();
+load();applyFs();drawSnd();show(S.view||'today');if(!S.city)openSetup();
 }
 </script>
 </body>
