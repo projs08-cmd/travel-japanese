@@ -223,6 +223,15 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
 @keyframes micring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
 .micbtn[aria-pressed=true] .ring{animation:micring 1.8s ease-out infinite}
 .micbtn[aria-pressed=true] .ring:nth-child(2){animation-delay:.9s}
+.micseg{width:100%;max-width:340px;background:rgb(255 255 255/.1)}
+.micseg button{color:rgb(255 255 255/.7);font-size:13px;white-space:nowrap;padding:0 6px}
+.micseg button .jp{font-size:11px;opacity:.75;margin-right:2px}
+.micseg button[aria-pressed=true]{background:#fff;color:#1f1a17}
+.mic.ko .micbtn{background:linear-gradient(160deg,#3d4f7a,#24304f);box-shadow:0 10px 28px rgb(36 48 79/.5)}
+.mic.ko .micbtn[aria-pressed=true]{background:linear-gradient(160deg,#5a6fa3,#34446d)}
+.mic.ko .micbtn .ring{border-color:#a9b8de}
+.autolbl{display:flex;align-items:center;gap:8px;font-size:12px;opacity:.85;cursor:pointer}
+.autolbl input{width:18px;height:18px;accent-color:#f06b5b;margin:0}
 .micst{margin:0;font-size:14px;font-weight:600;opacity:.9}
 .live{min-height:30px;font-size:20px;text-align:center;opacity:.85;line-height:1.4}
 .hcard{background:var(--card);border-radius:20px;padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow);border-left:4px solid var(--ink)}
@@ -310,7 +319,7 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
 
 <section id="v-listen" class="wrap" hidden>
   <h2>청취 모드</h2>
-  <p class="sub">일본 사람이 말하는 것을 듣고 한국어로 바꿔 드려요. 휴대폰을 말하는 사람 쪽으로 향해 주세요.</p>
+  <p class="sub">일본 사람의 말은 한국어로, 내가 한국어로 한 말은 일본어로 바꿔 드려요. 휴대폰을 말하는 사람 쪽으로 향해 주세요.</p>
   <div class="tipbox" role="note">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 4V6L7 10H4z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
     <div><b>방송·영상은 스피커로 틀어 주세요</b>
@@ -318,12 +327,17 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
     <p class="tipsub">안드로이드는 휴대폰 설정의 <b>실시간 자막(Live Caption)</b>으로 이어폰을 꽂은 채 일본어 자막을 볼 수도 있어요.</p></div>
   </div>
   <div class="mic">
+    <div class="seg micseg" id="micSeg" role="group" aria-label="누구의 말을 들을까요">
+      <button type="button" data-ml="ja" aria-pressed="true"><span class="jp">相手</span> 상대 말 듣기</button>
+      <button type="button" data-ml="ko" aria-pressed="false"><span class="jp">私</span> 내가 말하기</button>
+    </div>
     <button id="micBtn" class="micbtn" aria-pressed="false" aria-label="듣기 시작">
       <span class="ring"></span><span class="ring"></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
     </button>
     <p class="micst" id="micSt">눌러서 듣기 시작</p>
     <div class="live jp" id="liveJa" aria-live="polite"></div>
+    <label class="autolbl" id="autoWrap" hidden><input type="checkbox" id="autoSay" checked> 바꾼 일본어를 바로 소리 내어 들려주기</label>
   </div>
   <div id="heard"></div>
   <div class="ask" style="margin-top:20px">
@@ -617,7 +631,7 @@ const hhmm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).
 function drawHeard(){const el=$('heard');if(!heard.length){el.innerHTML='';return}
 const fail=(t,pg)=>`<div class="wait">번역을 불러오지 못했어요. <a href="${pg}" target="_blank" rel="noopener">파파고에서 보기 ↗</a></div>`;
 el.innerHTML=`<div class="hhd"><b>대화 ${heard.length}</b><button id="hClear">모두 지우기</button></div>`+heard.map(h=>h.dir==='ko'
-?`<div class="hcard me"><div class="who">내가 할 말</div><p class="src">${esc(h.ko)}</p>
+?`<div class="hcard me"><div class="who">${h.typed?'내가 할 말':'내가 한 말 🎙'}</div><p class="src">${esc(h.ko)}</p>
 ${h.ja===null?'<div class="wait">일본어로 바꾸는 중…</div>':h.ja===false?fail(h.ko,papago(h.ko)):`<p class="ja jp" lang="ja">${esc(h.ja)}</p>${h.pr?`<div class="pr">${esc(h.pr)}</div>`:''}`}
 <div class="meta"><span>${h.t}${h.app?' · 앱 표현':h.ja?' · 자동 번역':''}</span>${h.ja?`<span class="btns"><button data-hsay="${h.id}">들려주기</button><button data-hbig="${h.id}">크게 보기</button></span>`:''}</div></div>`
 :`<div class="hcard"><div class="who" style="color:var(--soft)">${h.typed?'일본어 입력':'들은 말'}</div><p class="ja jp" lang="ja">${esc(h.ja)}</p>
@@ -625,18 +639,28 @@ ${h.ko===null?'<div class="wait">한국어로 바꾸는 중…</div>':h.ko===fal
 <div class="meta"><span>${h.t}</span><button data-hsay="${h.id}">일본어 다시 듣기</button></div></div>`).join('');
 $('hClear').onclick=()=>{heard=[];drawHeard()}}
 function addHeard(t,typed,dir){t=String(t).trim();if(!t)return;const h={id:++hid,dir:dir||'ja',t:hhmm(new Date()),typed};
-if(h.dir==='ko'){h.ko=t;const hit=findLocal(t);if(hit){h.ja=hit.ja;h.pr=hit.pr;h.app=true}else h.ja=null}else{h.ja=t;h.ko=null}
+h.auto=!typed&&h.dir==='ko'&&$('autoSay').checked;
+if(h.dir==='ko'){h.ko=t;const hit=findLocal(t);if(hit){h.ja=hit.ja;h.pr=hit.pr;h.app=true;if(h.auto)say(h.ja)}else h.ja=null}else{h.ja=t;h.ko=null}
 heard.unshift(h);if(heard.length>30)heard.pop();drawHeard();
-if(h.dir==='ko'&&h.ja===null)mt(t,'ko|ja').then(j=>{h.ja=j}).catch(()=>{h.ja=false}).finally(drawHeard);
+if(h.dir==='ko'&&h.ja===null)mt(t,'ko|ja').then(j=>{h.ja=j;if(h.auto&&!listening)say(j)}).catch(()=>{h.ja=false}).finally(drawHeard);
 else if(h.dir==='ja')mt(t,'ja|ko').then(k=>{h.ko=k}).catch(()=>{h.ko=false}).finally(drawHeard)}
 $('heard').addEventListener('click',e=>{const sb=e.target.closest('[data-hsay]'),bb=e.target.closest('[data-hbig]');const id=(sb||bb)&&(sb||bb).dataset[sb?'hsay':'hbig'];if(!id)return;const h=heard.find(x=>x.id==id);if(!h||!h.ja)return;
 if(listening)stopListen();if(sb)say(h.ja);else{$('bigJa').textContent=h.ja;$('bigKo').textContent=h.pr?`${h.ko||''} · ${h.pr}`:(h.ko||'');$('big').dataset.id='';$('big').dataset.ja=h.ja;$('big').hidden=false;$('bigClose').focus()}});
 function micState(){const b=$('micBtn');b.setAttribute('aria-pressed',listening);b.setAttribute('aria-label',listening?'듣기 멈추기':'듣기 시작');
-$('micSt').textContent=!SR?'이 브라우저는 음성 인식을 지원하지 않아요':listening?'듣는 중… 다시 누르면 멈춰요':'눌러서 듣기 시작';if(!listening)$('liveJa').textContent=''}
+const ko=micLang==='ko';
+$('micSt').textContent=!SR?'이 브라우저는 음성 인식을 지원하지 않아요':listening?(ko?'한국어로 말씀하세요… 말이 끝나면 일본어로 바꿔요':'듣는 중… 다시 누르면 멈춰요'):(ko?'눌러서 한국어로 말하기':'눌러서 일본어 듣기 시작');
+$('liveJa').classList.toggle('jp',!ko);if(!listening)$('liveJa').textContent=''}
+let micLang='ja';
+function setMicLang(l){if(listening)stopListen();micLang=l;document.querySelectorAll('#micSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ml===l));
+document.querySelector('.mic').classList.toggle('ko',l==='ko');$('autoWrap').hidden=l!=='ko';micState()}
+$('micSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMicLang(b.dataset.ml)});
 function startListen(){if(!SR){note('크롬(안드로이드)이나 사파리(아이폰)에서 열어 주세요. 아래 칸에 직접 넣을 수도 있어요.');return}
 try{speechSynthesis.cancel()}catch(e){}
-rec=new SR();rec.lang='ja-JP';rec.continuous=true;rec.interimResults=true;
-rec.onresult=e=>{let live='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)addHeard(r[0].transcript);else live+=r[0].transcript}$('liveJa').textContent=live};
+const ko=micLang==='ko';
+rec=new SR();rec.lang=ko?'ko-KR':'ja-JP';rec.continuous=!ko;rec.interimResults=true;
+// 상대 말(일본어)은 계속 듣고, 내 말(한국어)은 한 문장씩 받아서 바로 일본어로 바꿔 들려줘요.
+rec.onresult=e=>{let live='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];
+if(r.isFinal){if(ko){listening=false;try{rec.stop()}catch(x){}micState()}addHeard(r[0].transcript,false,ko?'ko':'ja')}else live+=r[0].transcript}$('liveJa').textContent=live};
 rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){listening=false;micState();note('마이크 사용을 허용해 주세요. 브라우저 설정에서 바꿀 수 있어요.')}
 else if(e.error==='network'){listening=false;micState();note('인터넷 연결을 확인해 주세요.')}};
 rec.onend=()=>{if(listening){setTimeout(()=>{if(listening)try{rec.start()}catch(e){}},250)}else micState()};
