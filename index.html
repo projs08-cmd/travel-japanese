@@ -72,7 +72,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 /* 탭: 위에 붙어 다니는 알약 모양 */
 .tabs{position:sticky;top:0;z-index:5;padding:12px 0 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper)}
-nav button{flex:1;min-height:40px;border:0;background:transparent;padding:0 4px;font-size:14px;font-weight:600;color:var(--soft);box-shadow:none}
+nav button{flex:1 1 auto;min-height:40px;border:0;background:transparent;padding:0 6px;font-size:clamp(11.5px,3.3vw,14px);white-space:nowrap;letter-spacing:-.03em;font-weight:600;color:var(--soft);box-shadow:none}
 nav button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.06),0 4px 12px rgb(60 35 20/.08)}
 
 section{padding:14px 0 48px;animation:fade .35s ease}
@@ -159,6 +159,51 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
 .brow .won{font-weight:800;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .brow .calc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;color:var(--soft);font-size:13px}
 .brow input{width:118px;min-height:40px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ask{margin:28px 0 8px;padding:20px;border-radius:24px;background:var(--wave),linear-gradient(160deg,var(--card),var(--paper));box-shadow:var(--shadow);border:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.askhd{margin:0 0 2px;font:700 19px/1.3 "Noto Serif KR","Noto Sans KR",serif}
+.askhd .jp{display:block;font-size:12px;letter-spacing:.2em;color:var(--red);font-weight:500;margin-bottom:2px}
+.ask .sub{margin-bottom:12px}
+.askrow{display:flex;gap:8px;align-items:stretch}
+.askrow textarea{flex:1;resize:none;min-height:52px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);font:inherit;font-size:16px;line-height:1.45;color:inherit}
+.askrow textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.askrow button{flex:none;border-radius:16px;min-height:52px;padding:0 16px}
+.res{margin-top:14px;background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.res .src{font-size:12px;font-weight:600;color:var(--red);margin-bottom:6px}
+.res .ja{font-size:26px;margin:6px 0 2px}
+.res .note{font-size:13px;color:var(--soft);margin-top:8px}
+.res .note a{color:var(--red);font-weight:600}
+.res.err{color:var(--soft);font-size:14px}
+.res .row{flex-wrap:nowrap;gap:6px}
+.res .row button{flex:1 1 0;padding:0 6px;font-size:14px;white-space:nowrap}
+.minehd{margin:22px 0 8px;font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--red)}
+.mi{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:12px 12px 12px 16px;margin-bottom:8px;box-shadow:var(--shadow)}
+.mi{flex-wrap:wrap}
+.mi .tx{flex:1 1 180px}
+.mi .ko{font-size:13px;font-weight:500;color:var(--soft)}
+.mi .ja{font-size:19px;margin:2px 0 0}
+.mi button{min-height:36px;padding:0 12px;font-size:12px}
+.mic{display:grid;justify-items:center;gap:14px;padding:30px 16px 22px;overflow:hidden;margin:4px 0 16px;border-radius:28px;background:var(--wave),linear-gradient(160deg,#2a2320,#171310);color:#fff;box-shadow:0 10px 30px rgb(30 20 15/.2)}
+.micbtn{position:relative;width:104px;height:104px;border-radius:50%;padding:0;border:0;background:linear-gradient(160deg,#d9493c,#a92b23);box-shadow:0 10px 28px rgb(191 53 42/.45);display:grid;place-items:center}
+.micbtn svg{width:42px;height:42px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;position:relative}
+.micbtn svg rect{fill:#fff;stroke:none}
+.micbtn .ring{position:absolute;inset:0;border-radius:50%;border:2px solid #f3a79c;opacity:0}
+.micbtn[aria-pressed=true]{background:linear-gradient(160deg,#f06b5b,#c93d31)}
+@keyframes micring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+.micbtn[aria-pressed=true] .ring{animation:micring 1.8s ease-out infinite}
+.micbtn[aria-pressed=true] .ring:nth-child(2){animation-delay:.9s}
+.micst{margin:0;font-size:14px;font-weight:600;opacity:.9}
+.live{min-height:30px;font-size:20px;text-align:center;opacity:.85;line-height:1.4}
+.hcard{background:var(--card);border-radius:20px;padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow);border-left:4px solid var(--ink)}
+.hcard .ja{font-size:20px;margin:0 0 6px}
+.hcard .ko{font-size:18px;font-weight:700}
+.hcard .wait{color:var(--soft);font-size:14px}
+.hcard .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--soft)}
+.hcard .meta button{min-height:32px;padding:0 12px;font-size:12px}
+.hcard a{color:var(--red);font-weight:600}
+.hhd{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px}
+.hhd b{font-size:13px;letter-spacing:.08em;color:var(--red)}
+.hhd button{min-height:32px;padding:0 12px;font-size:12px}
 #toast{border-radius:999px!important;box-shadow:0 8px 24px rgb(0 0 0/.2)}
 </style>
 </head>
@@ -194,6 +239,7 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
     <button role="tab" data-v="plan" aria-selected="false">내 일정</button>
     <button role="tab" data-v="today" aria-selected="true">오늘의 5분</button>
     <button role="tab" data-v="local" aria-selected="false">현지 모드</button>
+    <button role="tab" data-v="listen" aria-selected="false">청취</button>
     <button role="tab" data-v="budget" aria-selected="false">경비</button>
   </nav>
 </div></div>
@@ -203,6 +249,17 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
   <p class="sub" id="todaySub"></p>
   <div class="bar"><i id="prog"></i></div>
   <div id="cards"></div>
+  <div class="ask" id="ask">
+    <p class="askhd"><span class="jp">知りたい</span>알고 싶은 문장</p>
+    <p class="sub">여행에서 쓰고 싶은 말을 한국어로 써 보세요. 일본어로 바꿔 드려요.</p>
+    <form id="askForm" class="askrow" autocomplete="off">
+      <label for="askIn" class="vh">알고 싶은 문장</label>
+      <textarea id="askIn" rows="2" maxlength="150" placeholder="예: 이 근처에 편의점 있어요?"></textarea>
+      <button class="main" id="askBtn" type="submit">일본어로</button>
+    </form>
+    <div id="askOut" aria-live="polite"></div>
+    <div id="mine"></div>
+  </div>
   <div class="row"><button id="resetAll">처음부터 다시</button></div>
 </section>
 
@@ -218,6 +275,30 @@ h2{font-size:22px;margin:4px 0 4px;font-weight:700}
     <button class="main" id="addBtn" style="grid-column:1/-1">일정에 넣기</button>
   </div>
   <p class="sample">처음 보이는 일정은 여행지별 예시예요. 빼고 넣어서 내 일정으로 바꿔 보세요.</p>
+</section>
+
+<section id="v-listen" class="wrap" hidden>
+  <h2>청취 모드</h2>
+  <p class="sub">일본 사람이 말하는 것을 듣고 한국어로 바꿔 드려요. 휴대폰을 말하는 사람 쪽으로 향해 주세요.</p>
+  <div class="mic">
+    <button id="micBtn" class="micbtn" aria-pressed="false" aria-label="듣기 시작">
+      <span class="ring"></span><span class="ring"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+    </button>
+    <p class="micst" id="micSt">눌러서 듣기 시작</p>
+    <div class="live jp" id="liveJa" aria-live="polite"></div>
+  </div>
+  <div id="heard"></div>
+  <div class="ask" style="margin-top:20px">
+    <p class="askhd"><span class="jp">入力</span>일본어 직접 넣기</p>
+    <p class="sub">간판이나 메뉴의 일본어를 붙여 넣거나 써도 한국어로 바꿔 드려요.</p>
+    <form id="jaForm" class="askrow" autocomplete="off">
+      <label for="jaIn" class="vh">일본어 문장</label>
+      <textarea id="jaIn" rows="2" maxlength="150" placeholder="例: 少々お待ちください" lang="ja"></textarea>
+      <button class="main" id="jaBtn" type="submit">한국어로</button>
+    </form>
+  </div>
+  <p class="sample" id="srNote">음성 인식은 휴대폰 브라우저(크롬·사파리)의 기능을 써요. 말소리가 인식을 위해 브라우저 회사 서버로 보내질 수 있어요. 번역은 자동 번역이라 어색할 수 있어요.</p>
 </section>
 
 <section id="v-budget" class="wrap" hidden>
@@ -380,7 +461,7 @@ const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.items)
 const city=()=>CITIES.find(c=>c.k===S.city)||CITIES[0];
 const days=()=>S.nights+1;
 const fill=p=>{const c=city(),st=c.st,vh=c.vh||TRAIN;const r=s=>s&&s.replace(/\{sj\}/g,st.ja).replace(/\{sp\}/g,st.pr).replace(/\{sk\}/g,st.ko).replace(/\{vj\}/g,vh.ja).replace(/\{vp\}/g,vh.pr).replace(/\{vk\}/g,vh.ko);return {...p,ko:r(p.ko),ja:r(p.ja),pr:r(p.pr),tip:r(p.tip)}};
-const get=id=>fill(P.find(p=>p.id===id));
+const get=id=>{if(String(id).startsWith('u')){const m=(S.mine||[]).find(x=>x.id===id);return m?{...m,pr:m.pr||''}:null}return fill(P.find(p=>p.id===id))};
 const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
 const daysTo=()=>Math.round((parse(S.depart)-today())/864e5);
 const chosen=()=>{const kinds=new Set(S.items.map(i=>i.t));return P.filter(p=>kinds.has(p.s)).map(fill)};
@@ -416,11 +497,13 @@ let h='';for(let d=1;d<=days();d++){const its=S.items.map((x,i)=>({...x,i})).fil
 h+=its.length?its.map(x=>{const c=P.filter(p=>p.s===x.t).length;return `<div class="item"><div class="n">${esc(x.n)}<div class="t">${T[x.t]}</div></div><span class="chip on">표현 ${c}개</span><button class="x" data-del="${x.i}" aria-label="${esc(x.n)} 빼기">빼기</button></div>`}).join(''):'<p class="sub">아직 일정이 없어요.</p>'}
 $('items').innerHTML=h}
 
-function drawLocal(){const its=S.items;if(S.place>=its.length)S.place=0;
-$('pick').innerHTML=its.map((x,i)=>`<button aria-pressed="${i===S.place}" data-place="${i}">${esc(x.n)}</button>`).join('')||'<p class="sub">일정이 없어요. 내 일정에서 장소를 넣어 주세요.</p>';
+function drawLocal(){const its=S.items,mine=S.mine||[];if(S.place!=='mine'&&S.place>=its.length)S.place=0;if(S.place==='mine'&&!mine.length)S.place=0;
+$('pick').innerHTML=its.map((x,i)=>`<button aria-pressed="${i===S.place}" data-place="${i}">${esc(x.n)}</button>`).join('')+(mine.length?`<button aria-pressed="${S.place==='mine'}" data-place="mine">★ 내 문장 ${mine.length}</button>`:'')||'<p class="sub">일정이 없어요. 내 일정에서 장소를 넣어 주세요.</p>';
+const lc=p=>`<button class="lc" data-big="${p.id}"><div class="ko">${esc(p.ko)}</div><div class="ja jp">${esc(p.ja)}</div>${p.pr?`<div class="pr">${esc(p.pr)}</div>`:''}</button>`;
+if(S.place==='mine'){$('local').innerHTML=mine.map(lc).join('');return}
 const cur=its[S.place];if(!cur){$('local').innerHTML='';return}
 const ps=P.filter(p=>p.s===cur.t||(EXTRA[cur.t]||[]).includes(p.id)).map(fill);
-$('local').innerHTML=ps.map(p=>`<button class="lc" data-big="${p.id}"><div class="ko">${esc(p.ko)}</div><div class="ja jp">${esc(p.ja)}</div><div class="pr">${esc(p.pr)}</div></button>`).join('')}
+$('local').innerHTML=ps.map(lc).join('')}
 
 const FLIGHT={osaka:300000,tokyo:350000,fukuoka:250000,kyoto:300000,sapporo:450000,okinawa:400000,nagoya:300000,yufuin:250000,matsuyama:350000};
 const STY={save:{n:'절약',room:8000,food:3000,move:1500,see:1000,shop:50000},normal:{n:'보통',room:18000,food:6000,move:2000,see:2000,shop:100000},lux:{n:'여유',room:40000,food:14000,move:3500,see:4000,shop:200000}};
@@ -455,8 +538,64 @@ $('rate').oninput=e=>{const v=+e.target.value;if(v>0){bud().rate=v;budTotals();s
 $('style').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=bud().c;bud().style=b.dataset.style;['room','food','move','see','shop'].forEach(k=>delete c[k]);drawBudget();save()});
 $('budRows').addEventListener('input',e=>{const k=e.target.dataset.bk;if(!k)return;bud().c[k]=e.target.value;budTotals();save()});
 $('budReset').onclick=()=>{bud().c={};drawBudget();save()};
-function show(v){S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['today','plan','local','budget'].forEach(k=>$('v-'+k).hidden=k!==v);render()}
-function render(){head();if(S.view==='today')drawToday();if(S.view==='plan')drawPlan();if(S.view==='local')drawLocal();if(S.view==='budget')drawBudget();save()}
+// 알고 싶은 문장: 앱에 있는 표현이면 그대로 보여 주고, 없으면 무료 번역(MyMemory)으로 바꿔요.
+const norm=t=>String(t).replace(/[\s.,!?·~()'"…]/g,'').replace(/(요|에요|예요|해요|주세요|나요|까요)$/,'');
+const papago=t=>`https://papago.naver.com/?sk=ko&tk=ja&st=${encodeURIComponent(t)}`;
+const decode=t=>new DOMParser().parseFromString(t,'text/html').documentElement.textContent;
+let lastAsk=null;
+function findLocal(q){const n=norm(q);if(n.length<2)return null;let best=null;
+P.forEach(p0=>{const p=fill(p0),k=norm(p.ko.replace(/\(.*?\)/g,''));if(k===n)best=best||p;else if(!best&&k.length>=3&&(n.includes(k)||k.includes(n))&&Math.abs(k.length-n.length)<=2)best=p});return best}
+function drawAsk(r){const o=$('askOut');if(!r){o.innerHTML='';return}
+if(r.err){o.innerHTML=`<div class="res err">${esc(r.err)} <a href="${papago(r.ko)}" target="_blank" rel="noopener">파파고에서 바로 보기 ↗</a></div>`;return}
+const saved=(S.mine||[]).some(m=>m.ja===r.ja);
+o.innerHTML=`<div class="res"><div class="src">${r.app?'앱에 있는 표현이에요':'자동 번역 · 어색할 수 있어요'}</div><div class="ko">${esc(r.ko)}</div><div class="ja jp">${esc(r.ja)}</div>${r.pr?`<div class="pr">${esc(r.pr)}</div>`:''}
+<div class="row"><button id="askSay">듣기</button><button id="askBig">크게 보기</button><button class="${saved?'':'main'}" id="askSave"${saved?' disabled':''}>${saved?'저장됨':'★ 저장'}</button></div>
+${r.app?'':`<p class="note">발음은 듣기로 확인하세요. 중요한 말은 <a href="${papago(r.ko)}" target="_blank" rel="noopener">파파고에서 한 번 더 확인 ↗</a></p>`}</div>`;
+$('askSay').onclick=()=>say(r.ja);
+$('askBig').onclick=()=>{$('bigJa').textContent=r.ja;$('bigKo').textContent=r.pr?`${r.ko} · ${r.pr}`:r.ko;$('big').dataset.id='';$('big').dataset.ja=r.ja;$('big').hidden=false;$('bigClose').focus()};
+$('askSave').onclick=()=>{S.mine=S.mine||[];S.mine.unshift({id:'u'+Date.now(),ko:r.ko,ja:r.ja,pr:r.pr||'',s:'mine'});save();drawAsk(r);drawMine();note('내 문장에 저장했어요. 현지 모드에서도 볼 수 있어요.')}}
+function drawMine(){const m=S.mine||[];$('mine').innerHTML=m.length?`<p class="minehd">내 문장 ${m.length}</p>`+m.map(x=>`<div class="mi"><div class="tx"><div class="ko">${esc(x.ko)}</div><div class="ja jp">${esc(x.ja)}</div></div><button data-say="${x.id}">듣기</button><button data-delmine="${x.id}" aria-label="${esc(x.ko)} 지우기">지우기</button></div>`).join(''):''}
+async function mt(q,pair){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
+try{const res=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${pair}`,{signal:ctl.signal});const j=await res.json();const t=j&&j.responseData&&j.responseData.translatedText;
+if(j.responseStatus!=200||!t||j.quotaFinished)throw new Error('mt');return decode(t).trim()}finally{clearTimeout(tm)}}
+$('askForm').onsubmit=async e=>{e.preventDefault();const q=$('askIn').value.trim();if(!q){$('askIn').focus();return}
+const hit=findLocal(q);if(hit){lastAsk={ko:hit.ko,ja:hit.ja,pr:hit.pr,app:true};drawAsk(lastAsk);return}
+const btn=$('askBtn');btn.disabled=true;btn.textContent='바꾸는 중…';
+try{lastAsk={ko:q,ja:await mt(q,'ko|ja'),app:false};drawAsk(lastAsk)}
+catch(err){drawAsk({ko:q,err:navigator.onLine===false?'인터넷에 연결되어 있지 않아요.':'지금은 번역을 불러오지 못했어요.'})}
+finally{btn.disabled=false;btn.textContent='일본어로'}};
+$('askIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('askForm').requestSubmit()}});
+$('mine').addEventListener('click',e=>{const b=e.target.closest('[data-delmine]');if(!b)return;S.mine=(S.mine||[]).filter(x=>x.id!==b.dataset.delmine);save();drawMine();if(lastAsk&&!lastAsk.err)drawAsk(lastAsk)});
+// 청취 모드: 휴대폰 브라우저의 음성 인식으로 일본어를 받아 적고, 자동 번역으로 한국어로 바꿔요.
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,listening=false,heard=[],hid=0;
+const papagoJ=t=>`https://papago.naver.com/?sk=ja&tk=ko&st=${encodeURIComponent(t)}`;
+const hhmm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+function drawHeard(){const el=$('heard');if(!heard.length){el.innerHTML='';return}
+el.innerHTML=`<div class="hhd"><b>들은 말 ${heard.length}</b><button id="hClear">모두 지우기</button></div>`+heard.map(h=>`<div class="hcard"><p class="ja jp" lang="ja">${esc(h.ja)}</p>
+${h.ko===null?'<div class="wait">한국어로 바꾸는 중…</div>':h.ko===false?`<div class="wait">번역을 불러오지 못했어요. <a href="${papagoJ(h.ja)}" target="_blank" rel="noopener">파파고에서 보기 ↗</a></div>`:`<div class="ko">${esc(h.ko)}</div>`}
+<div class="meta"><span>${h.t}${h.typed?' · 직접 입력':''}</span><button data-hsay="${h.id}">일본어 다시 듣기</button></div></div>`).join('');
+$('hClear').onclick=()=>{heard=[];drawHeard()}}
+function addHeard(t,typed){t=String(t).trim();if(!t)return;const h={id:++hid,ja:t,ko:null,t:hhmm(new Date()),typed};heard.unshift(h);if(heard.length>30)heard.pop();drawHeard();
+mt(t,'ja|ko').then(k=>{h.ko=k}).catch(()=>{h.ko=false}).finally(drawHeard)}
+$('heard').addEventListener('click',e=>{const b=e.target.closest('[data-hsay]');if(!b)return;const h=heard.find(x=>x.id==b.dataset.hsay);if(h){if(listening)stopListen();say(h.ja)}});
+function micState(){const b=$('micBtn');b.setAttribute('aria-pressed',listening);b.setAttribute('aria-label',listening?'듣기 멈추기':'듣기 시작');
+$('micSt').textContent=!SR?'이 브라우저는 음성 인식을 지원하지 않아요':listening?'듣는 중… 다시 누르면 멈춰요':'눌러서 듣기 시작';if(!listening)$('liveJa').textContent=''}
+function startListen(){if(!SR){note('크롬(안드로이드)이나 사파리(아이폰)에서 열어 주세요. 아래 칸에 직접 넣을 수도 있어요.');return}
+try{speechSynthesis.cancel()}catch(e){}
+rec=new SR();rec.lang='ja-JP';rec.continuous=true;rec.interimResults=true;
+rec.onresult=e=>{let live='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)addHeard(r[0].transcript);else live+=r[0].transcript}$('liveJa').textContent=live};
+rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){listening=false;micState();note('마이크 사용을 허용해 주세요. 브라우저 설정에서 바꿀 수 있어요.')}
+else if(e.error==='network'){listening=false;micState();note('인터넷 연결을 확인해 주세요.')}};
+rec.onend=()=>{if(listening){setTimeout(()=>{if(listening)try{rec.start()}catch(e){}},250)}else micState()};
+listening=true;micState();try{rec.start()}catch(e){listening=false;micState()}}
+function stopListen(){listening=false;try{rec&&rec.stop()}catch(e){}micState()}
+$('micBtn').onclick=()=>listening?stopListen():startListen();
+$('jaForm').onsubmit=e=>{e.preventDefault();const q=$('jaIn').value.trim();if(!q){$('jaIn').focus();return}addHeard(q,true);$('jaIn').value=''};
+$('jaIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('jaForm').requestSubmit()}});
+micState();
+function show(v){if(v!=='listen'&&listening)stopListen();S.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['today','plan','local','listen','budget'].forEach(k=>$('v-'+k).hidden=k!==v);render()}
+function render(){head();if(S.view==='today'){drawToday();drawMine()}if(S.view==='plan')drawPlan();if(S.view==='local')drawLocal();if(S.view==='budget')drawBudget();save()}
 
 let pickCity='osaka';
 const KJ={osaka:'大阪',tokyo:'東京',fukuoka:'福岡',kyoto:'京都',sapporo:'札幌',okinawa:'沖縄',nagoya:'名古屋',yufuin:'由布院',matsuyama:'松山'};
@@ -482,15 +621,15 @@ $('openSetup').onclick=openSetup;
 $('newType').innerHTML=Object.entries(T).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v!==S.view)tabBell();show(b.dataset.v)});
 document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if(d.say)say(get(d.say).ja);
+if(d.say){const p=get(d.say);if(p)say(p.ja)}
 if(d.learn){S.learned[d.learn]=!S.learned[d.learn];render()}
 if(d.del!==undefined){S.items.splice(+d.del,1);render()}
-if(d.place!==undefined){S.place=+d.place;render()}
-if(d.big){const p=get(d.big);$('bigJa').textContent=p.ja;$('bigKo').textContent=`${p.ko} · ${p.pr}`;$('big').dataset.id=p.id;$('big').hidden=false;$('bigClose').focus()}});
-$('bigSay').onclick=()=>{const id=$('big').dataset.id;if(id)say(get(id).ja)};
+if(d.place!==undefined){S.place=d.place==='mine'?'mine':+d.place;render()}
+if(d.big){const p=get(d.big);if(!p)return;$('bigJa').textContent=p.ja;$('bigKo').textContent=p.pr?`${p.ko} · ${p.pr}`:p.ko;$('big').dataset.id=p.id;$('big').dataset.ja=p.ja;$('big').hidden=false;$('bigClose').focus()}});
+$('bigSay').onclick=()=>{const t=$('big').dataset.ja;if(t)say(t)};
 $('bigClose').onclick=()=>{$('big').hidden=true};
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('big').hidden=true;if(S.city)$('setup').hidden=true}});
-$('resetAll').onclick=()=>{if(!confirm('여행지와 일정, 외운 기록을 모두 지우고 처음부터 시작할까요?'))return;S=fresh();save();show('today');openSetup()};
+$('resetAll').onclick=()=>{if(!confirm('여행지와 일정, 외운 기록을 모두 지우고 처음부터 시작할까요?'))return;{const m=S.mine;S=fresh();if(m)S.mine=m}save();show('today');openSetup()};
 $('addBtn').onclick=()=>{const n=$('newName').value.trim();if(!n){$('newName').focus();return}S.items.push({d:+$('newDay').value,n,t:$('newType').value});$('newName').value='';render()};
 
 // 범종 소리: 절의 범종(梵鐘)처럼 낮고 길게 "웅~" 울리는 소리를 기기에서 직접 만들어 냅니다. 소리 파일이 필요 없어요.
